@@ -1,27 +1,25 @@
 {
   "schema_version": "2.0",
-  "os_release": "2026.12.17-v2.0",
+  "os_release": "2026.12.17-v2.3.0",
   "channel": "stable",
-  "released_at": "2026-12-17T00:00:00-05:00",
-  "notes": "v2.0.0 First OTA Upgrade: Adds iLearn Voice Buddy (offline SSE4.2 Whisper STT + Piper Neural Voice + kid-safe tutor) and Parent Console Native MCP & Google/AI OAuth Hub.",
+  "released_at": "2026-12-17T16:00:00-05:00",
+  "notes": "v2.3.0 Wireless App, Cooling & Fast Voice AI Patch: Fixes audio cues, pronunciation, speech-completion timing, and canvas eraser across all 12 iLearn activities; drops idle CPU from ~200% to <2% (removes infinite full-screen CSS repaint & disables software-OpenGL llvmpipe); adds proactive 3-fan AppleSMC thermal cooling (40C-62C); speeds up Voice AI with auto-VAD silence stop, dynamic-context greedy Whisper STT, cool 2-thread LLM, and persistent warm Piper Neural TTS (amy-low) with pre-warmed disk/RAM WAV cache.",
   "components": {
     "ilearn_app": {
-      "version": "2.0.0",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.0.0/ilearn-dist-2.0.0.tar.gz",
-      "sha256": "d05f9f11762c3e52f03ed291010eedffa9f5ebe26ec8c41a3d226f3d48287142",
+      "version": "2.3.0",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.3.0/ilearn-dist-2.3.0.tar.gz",
+      "sha256": "7cbee3c23d283a31791a2ce6dd8afd14129f1255631ae147b086a55456c67c94",
       "health_check_url": "http://127.0.0.1:5000/"
     },
     "console_configs": {
-      "version": "2.0.0",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.0.0/ilearn-configs-2.0.0.tar.gz",
-      "sha256": "49a93713eb2c6134d1597eb49006b615f1a7d83184e5a134bba3c3ca1c9ec1e4"
+      "version": "2.3.0",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.3.0/ilearn-configs-2.3.0.tar.gz",
+      "sha256": "72b6f629b2fb895042a0de6877842bf4d800d835c197bae95dfab869a53a50cf"
     },
     "ai_hub": {
-      "version": "2.0.0",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.0.0/imac-ai-hub-core-v2.0.0.tar.gz",
-      "sha256": "e59e7d2ef86b70677eee1df10459ad035e49b85efeae0344229e6f1e23002b0c",
-      "llm_url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.0.0/imac-ai-local-llm-v2.0.0.tar.gz",
-      "llm_sha256": "e914dcaca8b0f21454c88ae464c1fb379bb505a88064aec7efcca0627cf0476d"
+      "version": "2.3.0",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.3.0/imac-ai-hub-core-v2.3.0.tar.gz",
+      "sha256": "2d707d41966f4d1adb3c31e5acf6c0f508ce76cdeb058571647f1a454a7302b4"
     },
     "os_packages": {
       "apply_security_updates": false

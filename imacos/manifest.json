@@ -3,7 +3,7 @@
   "os_name": "iMacOS",
   "edition": "general-use",
   "channel": "stable",
-  "version": "2.0.0",
+  "version": "2.3.0",
   "release_date": "2026-12-17",
   "target_hardware": "imac-mid-2010",
   "compatible_models": [
@@ -12,13 +12,13 @@
   ],
   "min_base_version": "1.0.0",
   "rollback_safe": true,
-  "changelog": "v2.0.0 First OTA Upgrade: Baked-in SSE4.2 Offline Voice AI (Whisper.cpp STT + Piper Neural Voice TTS + Qwen2.5 Local LLM), Native MCP Host & CLI Sync, and AES-256-GCM Encrypted Google/GitHub/AI OAuth Control Center.",
+  "changelog": "v2.3.0 Wireless Performance & Thermal Upgrade: Proactive 3-fan AppleSMC + Radeon GPU + CPU cooling daemon (imac-thermal-guard), zero-llvmpipe lightweight Chromium flags, automatic VAD silence-stop mic, 6x faster silence-trimmed greedy Whisper STT, cool 2-thread Qwen2.5 LLM, and persistent warm Piper ONNX neural voice daemon with disk/RAM WAV cache.",
   "publisher": "AgorOS Official OTA Feed",
   "artifacts": [
     {
       "id": "imac-update-bin",
-      "description": "Upgrade imac-update OTA client to v2.0",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.0.0/imac-update",
+      "description": "Upgrade imac-update OTA client",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.3.0/imac-update",
       "sha256": "561263841e2a2eba79d4c2abd8bb340af8265d1218532b3d83fdaecef1bcfa87",
       "size_bytes": 8466,
       "install_target": "/usr/local/bin/imac-update",
@@ -26,18 +26,10 @@
     },
     {
       "id": "imac-ai-hub-core",
-      "description": "Native Voice AI Daemon, Piper Neural Voice TTS, SSE4.2 Whisper STT, Native MCP Host, and OAuth Control Center",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.0.0/imac-ai-hub-core-v2.0.0.tar.gz",
-      "sha256": "e59e7d2ef86b70677eee1df10459ad035e49b85efeae0344229e6f1e23002b0c",
-      "size_bytes": 126399737,
-      "install_target": "/opt/imac-ai-hub"
-    },
-    {
-      "id": "imac-ai-local-llm",
-      "description": "Offline SSE4.2 Local Language Model (Qwen2.5-0.5B-Instruct Q4_K_M) & Desktop Activation",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.0.0/imac-ai-local-llm-v2.0.0.tar.gz",
-      "sha256": "e914dcaca8b0f21454c88ae464c1fb379bb505a88064aec7efcca0627cf0476d",
-      "size_bytes": 476965931,
+      "description": "v2.3.0 Fast Voice AI Hub, Persistent Warm Piper Neural Voice (amy-low), Fast Whisper STT, Thermal Guard, and Lightweight Chromium Rules",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.3.0/imac-ai-hub-core-v2.3.0.tar.gz",
+      "sha256": "2d707d41966f4d1adb3c31e5acf6c0f508ce76cdeb058571647f1a454a7302b4",
+      "size_bytes": 126306254,
       "install_target": "/opt/imac-ai-hub",
       "post_install_cmd": "bash /opt/imac-ai-hub/install-ota-hook.sh --edition imacos"
     }
