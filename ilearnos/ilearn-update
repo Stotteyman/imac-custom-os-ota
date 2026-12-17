@@ -17,7 +17,7 @@ trap 'rm -rf "$TMP_DIR"' EXIT
 
 log() {
   local msg="[$(date -Is)] $*"
-  echo "$msg" | tee -a "$LOG_FILE"
+  echo "$msg" | tee -a "$LOG_FILE" >&2
 }
 
 if [[ -f "$CONF" ]]; then
@@ -125,7 +125,7 @@ health_check_app() {
 
 apply_app() {
   local mfile="$1"
-  local ver url sha hc cur
+  local ver url sha hc cu
   ver="$(jq -r '.components.ilearn_app.version // empty' "$mfile")"
   url="$(jq -r '.components.ilearn_app.url // empty' "$mfile")"
   sha="$(jq -r '.components.ilearn_app.sha256 // empty' "$mfile")"
@@ -166,7 +166,7 @@ apply_app() {
 
 apply_configs() {
   local mfile="$1"
-  local ver url sha cur
+  local ver url sha cu
   ver="$(jq -r '.components.console_configs.version // empty' "$mfile")"
   url="$(jq -r '.components.console_configs.url // empty' "$mfile")"
   sha="$(jq -r '.components.console_configs.sha256 // empty' "$mfile")"
@@ -200,7 +200,7 @@ apply_configs() {
 
 apply_ai_hub() {
   local mfile="$1"
-  local ver url sha llm_url llm_sha cur
+  local ver url sha llm_url llm_sha cu
   ver="$(jq -r '.components.ai_hub.version // empty' "$mfile")"
   url="$(jq -r '.components.ai_hub.url // empty' "$mfile")"
   sha="$(jq -r '.components.ai_hub.sha256 // empty' "$mfile")"
@@ -263,7 +263,11 @@ case "$CMD" in
     REM_AI="$(jq -r '.components.ai_hub.version // "none"' "$M")"
     REM_OS="$(jq -r '.os_release // "none"' "$M")"
     log "Remote release: $REM_OS | App: $CUR_APP->$REM_APP | Configs: $CUR_CFG->$REM_CFG | VoiceAI: $CUR_AI->$REM_AI"
-    if [[ "${OTA_MODE:-check}" == "auto" ]]; then
+    echo "Remote Release: $REM_OS"
+    echo "  iLearn App:      $CUR_APP -> $REM_APP"
+    echo "  Console Configs: $CUR_CFG -> $REM_CFG"
+    echo "  Voice AI Hub:    $CUR_AI -> $REM_AI"
+    if [[ "${OTA_MODE:-check}" == "auto" && -n "${INVOCATION_ID:-}" ]]; then
       exec "$0" apply --yes
     fi
     ;;

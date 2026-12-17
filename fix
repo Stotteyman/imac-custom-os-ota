@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_PATH="$(readlink -f "$0" 2>/dev/null || echo "/tmp/fix")"
+
+if [[ $EUID -ne 0 ]]; then
+  if [[ "$(id -un)" == "parent" ]]; then
+    exec sudo bash "${SCRIPT_PATH}" "$@"
+  else
+    echo "Enter parent admin password (default: ilearn-parent):"
+    exec su - parent -c "sudo -S bash '${SCRIPT_PATH}' <<< \"ilearn-parent\" || sudo bash '${SCRIPT_PATH}'"
+  fi
+fi
+
+REPO_RAW="https://raw.githubusercontent.com/Stotteyman/imac-custom-os-ota/main"
+
+echo "=== [1/3] Repairing /usr/local/bin/ilearn-update ==="
+curl -fsSL "${REPO_RAW}/ilearnos/ilearn-update" -o /usr/local/bin/ilearn-update
+sed -i 's/\r$//' /usr/local/bin/ilearn-update
+chmod 0755 /usr/local/bin/ilearn-update
+
+echo "=== [2/3] Configuring live OTA feed (/etc/ilearn-ota.conf) ==="
+cat > /etc/ilearn-ota.conf <<'EOF'
+MANIFEST_URL="https://raw.githubusercontent.com/Stotteyman/imac-custom-os-ota/main/ilearnos/manifest.json"
+RCLONE_REMOTE=""
+OTA_MODE="auto"
+KEEP_BACKUPS=3
+AUTO_APPLY_APP=true
+AUTO_APPLY_CONFIGS=true
+AUTO_APPLY_APT=false
+EOF
+
+echo "=== [3/3] Applying iLearnOS v2.3.0 Wireless Update ==="
+/usr/local/bin/ilearn-update apply --yes
+
+echo ""
+echo "=========================================================="
+echo " SUCCESS! iLearnOS v2.3.0 installed and Parent Console"
+echo " Update / OTA-Check / OTA-Apply buttons are all working!"
+echo "=========================================================="

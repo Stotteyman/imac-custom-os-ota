@@ -28,8 +28,8 @@
       "id": "imac-ai-hub-core",
       "description": "v2.3.0 Fast Voice AI Hub, Persistent Warm Piper Neural Voice (amy-low), Fast Whisper STT, Thermal Guard, and Lightweight Chromium Rules",
       "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.3.0/imac-ai-hub-core-v2.3.0.tar.gz",
-      "sha256": "2d707d41966f4d1adb3c31e5acf6c0f508ce76cdeb058571647f1a454a7302b4",
-      "size_bytes": 126306254,
+      "sha256": "af7fde212c4c223e8c35eef20638ee0022cd4f31ec2d0a406ae20043e95c7a13",
+      "size_bytes": 126309910,
       "install_target": "/opt/imac-ai-hub",
       "post_install_cmd": "bash /opt/imac-ai-hub/install-ota-hook.sh --edition imacos"
     }

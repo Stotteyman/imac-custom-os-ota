@@ -14,12 +14,12 @@
     "console_configs": {
       "version": "2.3.0",
       "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.3.0/ilearn-configs-2.3.0.tar.gz",
-      "sha256": "72b6f629b2fb895042a0de6877842bf4d800d835c197bae95dfab869a53a50cf"
+      "sha256": "7fdbf32ad4fb709cb81aea610081906a5f4189558862a49eb2b8ddcdfd268713"
     },
     "ai_hub": {
       "version": "2.3.0",
       "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.3.0/imac-ai-hub-core-v2.3.0.tar.gz",
-      "sha256": "2d707d41966f4d1adb3c31e5acf6c0f508ce76cdeb058571647f1a454a7302b4"
+      "sha256": "af7fde212c4c223e8c35eef20638ee0022cd4f31ec2d0a406ae20043e95c7a13"
     },
     "os_packages": {
       "apply_security_updates": false
