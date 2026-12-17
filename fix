@@ -30,11 +30,11 @@ AUTO_APPLY_CONFIGS=true
 AUTO_APPLY_APT=false
 EOF
 
-echo "=== [3/3] Applying iLearnOS v2.3.0 Wireless Update ==="
+echo "=== [3/3] Applying iLearnOS v2.4.0 Wireless Update ==="
 /usr/local/bin/ilearn-update apply --yes
 
 echo ""
 echo "=========================================================="
-echo " SUCCESS! iLearnOS v2.3.0 installed and Parent Console"
-echo " Update / OTA-Check / OTA-Apply buttons are all working!"
+echo " SUCCESS! iLearnOS v2.4.0 installed, Automatic Boot-Time"
+echo " OTA Updates active, and Parent Console buttons working!"
 echo "=========================================================="

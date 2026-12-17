@@ -123,6 +123,23 @@ health_check_app() {
   return 1
 }
 
+UPDATED_ANY=0
+
+refresh_live_kiosk_if_needed() {
+  if [[ "$UPDATED_ANY" -ne 1 ]]; then
+    return 0
+  fi
+  rm -rf "/home/kids/.config/chromium-kids/Default/Service Worker/CacheStorage" \
+         "/home/kids/.config/chromium-kids/Default/Cache" \
+         "/home/kids/.config/chromium-kids/Default/Code Cache" 2>/dev/null || true
+  systemctl restart ilearn-server.service 2>/dev/null || true
+  if [[ -S /tmp/.X11-unix/X0 ]] && id kids >/dev/null 2>&1; then
+    pkill -f "chromium.*kiosk" 2>/dev/null || true
+    sleep 1
+    su - kids -c "DISPLAY=:0 nohup /opt/ilearn-console/launch-ilearn.sh >/dev/null 2>&1 &" || true
+  fi
+}
+
 apply_app() {
   local mfile="$1"
   local ver url sha hc cu
@@ -161,6 +178,7 @@ apply_app() {
   fi
   rm -rf "$APP_DIR/dist.prev"
   echo "$ver" > "$STATE_DIR/app_version"
+  UPDATED_ANY=1
   log "Successfully updated iLearn app to v${ver}."
 }
 
@@ -195,6 +213,7 @@ apply_configs() {
     su - kids -c "DISPLAY=:0 openbox --reconfigure" >/dev/null 2>&1 || true
   fi
   echo "$ver" > "$STATE_DIR/configs_version"
+  UPDATED_ANY=1
   log "Successfully updated console configs to v${ver}."
 }
 
@@ -230,8 +249,9 @@ apply_ai_hub() {
     tar -xzf "$llm_archive" -C "$AI_HUB_DIR"
   fi
 
-  bash "$AI_HUB_DIR/install-ota-hook.sh" --edition ilearnos
+  bash "$AI_HUB_DIR/install-ota-hook.sh" --edition ilearnos --skip-kiosk-refresh
   echo "$ver" > "$STATE_DIR/ai_hub_version"
+  UPDATED_ANY=1
   log "Successfully installed Voice AI, MCP & OAuth Hub v${ver}."
 }
 
@@ -267,7 +287,12 @@ case "$CMD" in
     echo "  iLearn App:      $CUR_APP -> $REM_APP"
     echo "  Console Configs: $CUR_CFG -> $REM_CFG"
     echo "  Voice AI Hub:    $CUR_AI -> $REM_AI"
-    if [[ "${OTA_MODE:-check}" == "auto" && -n "${INVOCATION_ID:-}" ]]; then
+    NEED_UPD=0
+    [[ "$REM_APP" != "none" && "$REM_APP" != "$CUR_APP" ]] && NEED_UPD=1
+    [[ "$REM_CFG" != "none" && "$REM_CFG" != "$CUR_CFG" ]] && NEED_UPD=1
+    [[ "$REM_AI"  != "none" && "$REM_AI"  != "$CUR_AI"  ]] && NEED_UPD=1
+    if [[ "$NEED_UPD" -eq 1 && "${OTA_MODE:-check}" == "auto" && ( -n "${INVOCATION_ID:-}" || "${OTA_AUTO_TRIGGER:-0}" == "1" ) ]]; then
+      log "New wireless OTA release detected on boot/timer — applying automatically..."
       exec "$0" apply --yes
     fi
     ;;
@@ -286,7 +311,8 @@ case "$CMD" in
     if [[ "$(jq -r '.components.os_packages.apply_security_updates // false' "$M")" == "true" ]]; then
       apply_apt
     fi
-    log "OTA v2.0 update completed cleanly!"
+    refresh_live_kiosk_if_needed
+    log "OTA update completed cleanly!"
     ;;
   rollback)
     if [[ $EUID -ne 0 ]]; then exit 1; fi

@@ -3,7 +3,7 @@
   "os_name": "iMacOS",
   "edition": "general-use",
   "channel": "stable",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "release_date": "2026-12-17",
   "target_hardware": "imac-mid-2010",
   "compatible_models": [
@@ -12,24 +12,24 @@
   ],
   "min_base_version": "1.0.0",
   "rollback_safe": true,
-  "changelog": "v2.3.0 Wireless Performance & Thermal Upgrade: Proactive 3-fan AppleSMC + Radeon GPU + CPU cooling daemon (imac-thermal-guard), zero-llvmpipe lightweight Chromium flags, automatic VAD silence-stop mic, 6x faster silence-trimmed greedy Whisper STT, cool 2-thread Qwen2.5 LLM, and persistent warm Piper ONNX neural voice daemon with disk/RAM WAV cache.",
+  "changelog": "v2.4.0 Boot-Time Auto-OTA, Thermal Guard & Fast Voice AI: Automatically checks and applies wireless OTA updates at boot (OnBootSec=18s + NetworkManager Wi-Fi hook + every 30m), keeps the iMac cool with proactive 3-fan AppleSMC control, and serves fast offline/online Voice AI.",
   "publisher": "AgorOS Official OTA Feed",
   "artifacts": [
     {
       "id": "imac-update-bin",
       "description": "Upgrade imac-update OTA client",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.3.0/imac-update",
-      "sha256": "561263841e2a2eba79d4c2abd8bb340af8265d1218532b3d83fdaecef1bcfa87",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.4.0/imac-update",
+      "sha256": "1fadfbc316ee4f34b509501425858ae893e80a35345b323a264110a9cea271d9",
       "size_bytes": 8466,
       "install_target": "/usr/local/bin/imac-update",
       "post_install_cmd": "chmod 0755 /usr/local/bin/imac-update"
     },
     {
       "id": "imac-ai-hub-core",
-      "description": "v2.3.0 Fast Voice AI Hub, Persistent Warm Piper Neural Voice (amy-low), Fast Whisper STT, Thermal Guard, and Lightweight Chromium Rules",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.3.0/imac-ai-hub-core-v2.3.0.tar.gz",
-      "sha256": "af7fde212c4c223e8c35eef20638ee0022cd4f31ec2d0a406ae20043e95c7a13",
-      "size_bytes": 126309910,
+      "description": "v2.4.0 Boot-Time Auto-OTA, Fast Voice AI Hub, Warm Piper Neural Voice, Thermal Guard & Lightweight Chromium",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.4.0/imac-ai-hub-core-v2.4.0.tar.gz",
+      "sha256": "eb3ffe7d821f2b5667078fafc1568da598ba8d4acd5e1c41dd9243fd1ae7f1cd",
+      "size_bytes": 126308260,
       "install_target": "/opt/imac-ai-hub",
       "post_install_cmd": "bash /opt/imac-ai-hub/install-ota-hook.sh --edition imacos"
     }
