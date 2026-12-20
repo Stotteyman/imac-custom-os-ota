@@ -1,25 +1,25 @@
 {
   "schema_version": "2.0",
-  "os_release": "2026.12.19-v2.5.0",
+  "os_release": "2026.12.20-v2.5.1",
   "channel": "stable",
-  "released_at": "2026-12-19T20:55:00-05:00",
-  "notes": "v2.5.0 Native USB Xbox & Bluetooth Controllers, Headsets, Screen Cast & Guaranteed Boot Auto-OTA: Adds native USB Xbox (360/One/Series X|S/PowerA/PDP/8BitDo), PlayStation, Switch & generic gamepad screen cursor + 2D spatial highlight ring + analog paintbrush/tracing pencil + Voice Buddy & OS uinput gamepad control; plug-and-play USB & Bluetooth headsets with Kid-Safe 75% volume cap; Wi-Fi Smart TV QR & HDMI screen casting; and triple-layer boot-time automatic wireless OTA updates.",
+  "released_at": "2026-12-20T01:30:00-05:00",
+  "notes": "v2.5.1 Bluetooth Pairing & USB Controller GIP Power-On Fix: Fixes wireless Bluetooth pairing via root ilearn-peripherals.service persistent BlueZ pairing agent, /etc/bluetooth/input.conf ClassicBondedOnly=false, L2CAP disable_ertm=1 & kiosk blueman-applet agent conflict removal; fixes USB Xbox One/Series & XInput controller power-on + white Guide LED handshake via imac-usb-gip.service, USB autosuspend lock, ID_INPUT_JOYSTICK=1 udev assignment, 100mA keyboard-hub detection, and 60-FPS Kernel-Direct /dev/input/js* SSE streaming into iLearn.",
   "components": {
     "ilearn_app": {
-      "version": "2.5.0",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.5.0/ilearn-dist-2.5.0.tar.gz",
-      "sha256": "419b9a245d77f59944e2df1792693ba9b81a374bae42c5b323f13c11c8a9d5d2",
+      "version": "2.5.1",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.5.1/ilearn-dist-2.5.1.tar.gz",
+      "sha256": "21d2e1e946750fdd266407f0db9162074d955c2909993e954459b03c976b0b0a",
       "health_check_url": "http://127.0.0.1:5000/"
     },
     "console_configs": {
-      "version": "2.5.0",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.5.0/ilearn-configs-2.5.0.tar.gz",
-      "sha256": "27004b0c409db9b58ef18a4b45d68c20a8b5936d2ee17df574e26e397ce4ae11"
+      "version": "2.5.1",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.5.1/ilearn-configs-2.5.1.tar.gz",
+      "sha256": "39ddd50c2d599671da191b1a868c0d81937dc6ddccef873b6e796dfaaf1b2a34"
     },
     "ai_hub": {
-      "version": "2.5.0",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.5.0/imac-ai-hub-core-v2.5.0.tar.gz",
-      "sha256": "bb27c05179c0304c52584f808071de641c313d5b471642d4079fd3f8b59489ce"
+      "version": "2.5.1",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.5.1/imac-ai-hub-core-v2.5.1.tar.gz",
+      "sha256": "3ba4320bf1b20d08b126a27390f91414308dd6facdeada3a116d72a04a23efdc"
     },
     "os_packages": {
       "apply_security_updates": false

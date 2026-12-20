@@ -3,8 +3,8 @@
   "os_name": "iMacOS",
   "edition": "general-use",
   "channel": "stable",
-  "version": "2.5.0",
-  "release_date": "2026-12-19",
+  "version": "2.5.1",
+  "release_date": "2026-12-20",
   "target_hardware": "imac-mid-2010",
   "compatible_models": [
     "iMac11,2 (21.5-inch, Mid 2010)",
@@ -12,13 +12,13 @@
   ],
   "min_base_version": "1.0.0",
   "rollback_safe": true,
-  "changelog": "v2.5.0 Native USB Xbox & Gamepad OS Screen Control + Boot Auto-OTA: Adds native Linux /dev/uinput USB Xbox, PlayStation, Switch & generic gamepad screen cursor + click/scroll daemon, plug-and-play udev rules & persistent xpad/uinput kernel modules, gamepad navigation in Voice AI Hub, and cache-busted boot-time automatic wireless OTA updates.",
+  "changelog": "v2.5.1 Wireless Bluetooth Pairing & USB Controller GIP Power-On Fix: Promotes hardware bridge to root ilearn-peripherals.service with persistent BlueZ NoInputNoOutput SSP auto-confirm agent, /etc/bluetooth/input.conf ClassicBondedOnly=false & L2CAP disable_ertm=1; adds imac-usb-gip.service for Xbox One/Series USB GIP power-on + white Guide LED handshake, USB autosuspend lock & 100mA keyboard-hub diagnostics; and adds 60-FPS Kernel-Direct /dev/input/js* SSE streaming.",
   "publisher": "AgorOS Official OTA Feed",
   "artifacts": [
     {
       "id": "imac-update-bin",
       "description": "Upgrade imac-update OTA client (cache-busted + flock safe)",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.5.0/imac-update",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.5.1/imac-update",
       "sha256": "a37721956b54b26e0e1f4b4c3a7905b9b6321eb2ce395eacaf2c385a516bca26",
       "size_bytes": 8783,
       "install_target": "/usr/local/bin/imac-update",
@@ -26,10 +26,10 @@
     },
     {
       "id": "imac-ai-hub-core",
-      "description": "v2.5.0 Native USB Xbox/Gamepad Screen Pointer, Boot Auto-OTA, Fast Voice AI & Thermal Guard",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.5.0/imac-ai-hub-core-v2.5.0.tar.gz",
-      "sha256": "bb27c05179c0304c52584f808071de641c313d5b471642d4079fd3f8b59489ce",
-      "size_bytes": 126331958,
+      "description": "v2.5.1 USB GIP Power-On, Persistent Root BlueZ Pairing, Gamepad Screen Pointer, Voice AI & Thermal Guard",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.5.1/imac-ai-hub-core-v2.5.1.tar.gz",
+      "sha256": "3ba4320bf1b20d08b126a27390f91414308dd6facdeada3a116d72a04a23efdc",
+      "size_bytes": 126369769,
       "install_target": "/opt/imac-ai-hub",
       "post_install_cmd": "bash /opt/imac-ai-hub/install-ota-hook.sh --edition imacos"
     }

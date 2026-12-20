@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# iLearnOS v2.5.0 Atomic OTA Wi-Fi Updater
+# iLearnOS v2.5.1 Atomic OTA Wi-Fi Updater
 # (Plug-and-Play USB/Bluetooth Controllers, Headsets, Screen Casting & Voice AI Hub)
 CONF="/etc/ilearn-ota.conf"
 STATE_DIR="/var/lib/ilearn-ota"
@@ -140,7 +140,13 @@ refresh_live_kiosk_if_needed() {
          "/home/kids/.config/chromium-kids/Default/Cache" \
          "/home/kids/.config/chromium-kids/Default/Code Cache" 2>/dev/null || true
   systemctl restart ilearn-server.service 2>/dev/null || true
-  pkill -f "ilearn-cast-bridge.js" 2>/dev/null || true
+  pkill -9 -f "[b]lueman-applet" 2>/dev/null || true
+  if systemctl list-unit-files ilearn-peripherals.service >/dev/null 2>&1; then
+    pkill -u kids -f "[i]learn-cast-bridge.js" 2>/dev/null || true
+    systemctl restart ilearn-peripherals.service 2>/dev/null || true
+  else
+    pkill -f "[i]learn-cast-bridge.js" 2>/dev/null || true
+  fi
   if [[ -S /tmp/.X11-unix/X0 ]] && id kids >/dev/null 2>&1; then
     pkill -f "chromium.*kiosk" 2>/dev/null || true
     sleep 1
@@ -240,7 +246,12 @@ apply_configs() {
     fi
     if [[ -f "$stage/system/bluetooth-main.conf" && -d /etc/bluetooth ]]; then
       cp -a "$stage/system/bluetooth-main.conf" /etc/bluetooth/main.conf
+      [[ -f "$stage/system/bluetooth-input.conf" ]] && cp -a "$stage/system/bluetooth-input.conf" /etc/bluetooth/input.conf
+      mkdir -p /etc/modprobe.d
+      echo "options bluetooth disable_ertm=1" > /etc/modprobe.d/imac-bluetooth-controllers.conf
+      [[ -w /sys/module/bluetooth/parameters/disable_ertm ]] && echo Y > /sys/module/bluetooth/parameters/disable_ertm || true
       rfkill unblock bluetooth 2>/dev/null || true
+      systemctl enable --now bluetooth.service 2>/dev/null || true
       systemctl restart bluetooth.service 2>/dev/null || true
     fi
     if [[ -f "$stage/system/serve-local.js" && -d "$APP_DIR" ]]; then
@@ -253,11 +264,11 @@ apply_configs() {
       done
     fi
     mkdir -p /etc/modules-load.d
-    printf '%s\n' xpad joydev uinput uhid usbhid hid_generic hid_playstation hid_nintendo > /etc/modules-load.d/ilearnos-controllers.conf
-    for mod in xpad joydev uinput uhid hid_playstation hid_nintendo; do
+    printf '%s\n' bluetooth btusb btbcm btrtl btintel hidp rfcomm bnep xpad joydev uinput uhid usbhid hid_generic hid_playstation hid_nintendo > /etc/modules-load.d/ilearnos-controllers.conf
+    for mod in bluetooth btusb btbcm btrtl btintel hidp xpad joydev uinput uhid hid_playstation hid_nintendo; do
       modprobe "$mod" 2>/dev/null || true
     done
-    chmod 0666 /dev/input/js* /dev/uinput 2>/dev/null || true
+    chmod 0666 /dev/input/js* /dev/uinput /dev/uhid 2>/dev/null || true
   fi
 
   echo "$ver" > "$STATE_DIR/configs_version"
