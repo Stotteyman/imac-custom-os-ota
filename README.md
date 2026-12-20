@@ -1,85 +1,54 @@
-# Custom OS Suite v2.4.0 — `iLearnOS` (Dea Vinci Co. Kids Learning OS) & `iMacOS` (Voice AI, MCP & OAuth Desktop)
+# Custom OS Suite v2.5.0 — `iLearnOS` (Dea Vinci Co. Kids Learning OS) & `iMacOS` (Voice AI, MCP & OAuth Desktop)
 
-Built on official **Debian 13.8.0 ("Trixie") `amd64`** and verified in **64-bit UEFI (`OVMF`) + Intel `Nehalem` (`SSE4.2`)** environments as well as physical **Mid-2010 Intel iMac (`iMac11,2` / `iMac11,3`)** hardware.
+Built on official **Debian 13.8.0 ("Trixie") `amd64`** and verified across **64-bit UEFI (`OVMF`) + Intel `Nehalem` (`SSE4.2`)** and physical **Mid-2010 Intel iMac (`iMac11,2` / `iMac11,3`)** hardware.
 
-- **`iLearnOS` (Kids Interactive Learning Console):** Turns the **`iLearn` (`Kid's Interactive Learning`)** educational suite created by **Dea Vinci Co.** into a dedicated, kid-safe, self-updating learning appliance with neural voice narration, hands-free Voice Buddy AI tutor, zero-scroll device-adaptive responsive UI, and PIN-protected Parent Console.
-- **`iMacOS` (General-Use AI Desktop):** Full lightweight Openbox desktop with baked-in offline/online Voice AI, Native Model Context Protocol (`MCP`) server host, and AES-256-GCM encrypted OAuth 2.0 hub for Google, GitHub, and AI providers.
-
----
-
-## What's New in Wireless OTA `v2.4.0`
-
-1. **Automatic Boot-Time & Wi-Fi Reconnect Wireless OTA Updates:**
-   - Both **`iLearnOS`** (`ilearn-update.timer`, `OnBootSec=15s`) and **`iMacOS`** (`imacos-ota.timer`, `OnBootSec=18s`) now automatically check for and apply SHA-256-verified wireless updates **every time the computer boots up**, **5 seconds after Wi-Fi connects/reconnects** (`/etc/NetworkManager/dispatcher.d/99-customos-ota`), and **every 30 minutes** in the background.
-   - When an update applies on `iLearnOS`, stale Service Worker HTTP caches are cleared automatically (preserving `Local Storage` kid profiles, stars, stickers, and learned sight words) and the live kiosk refreshes seamlessly without requiring a reboot.
-2. **Device-Adaptive Zero-Scroll Viewport Fit (`iLearn` App v2.4.0):**
-   - Original **Dea Vinci Co.** visual design, colors, artwork, and activities preserved 100% intact while eliminating extra vertical/horizontal scrolling across every screen size (`1024x768`, `1366x768`, `1920x1080`, `2560x1440`, and tablets):
-     - Shell locked to `100dvh` with a non-overlapping flex footer navigation bar and visible **Dea Vinci Co.** branding badge.
-     - **Home:** Responsive `4x3` widescreen activity grid (`grid-cols-2 sm:grid-cols-3 md:grid-cols-4`).
-     - **Picture Puzzle:** Automatic side-by-side **Board + Piece Tray** layout on landscape/widescreen displays with viewport-scaled piece dimensions (`2x2`, `3x3`, `4x4`).
-     - **Free Draw & Trace Letters:** Viewport-measured canvas height (`availH`) that fits cleanly above the navigation bar on `1080p`/`1440p` monitors and preserves drawings across window resizes.
-     - **Matching Game & Music Piano:** Viewport-computed card dimensions (up to `5x4` 20-card Challenge mode) and dynamic 2-octave piano key scaling.
-3. **Gameplay Logic, Audio Timing & Persistence Polish:**
-   - **Easy Math:** Accurate visual manipulative icons all the way up to `20` in Hard mode (`11–20`), plus natural spoken operator phrasing (`"plus"`, `"minus"`).
-   - **Trace Letters:** Offscreen glyph-mask pixel hit verification with generous bounding boxes for narrow characters (`I`, `1`).
-   - **Cross-Reboot Persistence:** Active kid profile & difficulty (`klp_config_v1`), learned sight words (`klp_sight_learned_v1`), star count (`klp_stars_v1`), and accounts (`klp_accounts_v3`) all persist cleanly across restarts and OTA updates.
-4. **Cool, Quiet Hardware & Fast Neural Voice AI (Carried Forward from `v2.3.0`):**
-   - Proactive 3-fan AppleSMC thermal daemon (`imac-thermal-guard`) monitoring Radeon GPU diode, PSU, HDD, and CPU sensors (`40°C–62°C` ramp), lightweight `--disable-gpu --disable-software-rasterizer` Chromium flags (zero `llvmpipe` CPU spikes), warm `Piper` `en_US-amy-low` ONNX Neural TTS (`1.6 ms` cached / `64 ms` live), and hands-free auto-VAD `Whisper` speech recognition (`~1.0 s`).
+- **`iLearnOS` (Kids Interactive Learning Console):** Turns the **`iLearn` (*Kid's Interactive Learning*)** educational suite created by **Dea Vinci Co.** into a dedicated, kid-safe, self-updating learning console with native **USB & Bluetooth Xbox / Gamepad screen control**, automatic **USB & Bluetooth headset switching**, **Wi-Fi Smart TV / HDMI screen casting**, warm neural voice narration, and hands-free **Voice Buddy** AI tutor.
+- **`iMacOS` (General-Use AI Desktop):** Lightweight full-screen Openbox desktop with native OS-wide **USB Xbox / Gamepad mouse control**, offline/online **Voice AI**, Native **Model Context Protocol (`MCP`)** server host, and AES-256-GCM encrypted **OAuth 2.0** hub.
 
 ---
 
-## One-Step Upgrade to `v2.4.0` on an Existing `iLearnOS` iMac
+## What's New in Wireless OTA `v2.5.0`
 
-If your iMac is currently on `v2.3.0`, pull `v2.4.0` **one time** to activate automatic boot-time updates permanently:
-- **From the `iLearnOS` Screen:** Press **`Ctrl + Alt + Shift + P`** -> enter Parent PIN **`1234`** -> select **`OTA-Apply`** (or **`Update`**).
-- **Or in Terminal:**
-  ```bash
-  sudo ilearn-update apply --yes
-  ```
-- **Universal One-Line Repair / Bootstrap (from any older v2.0–v2.2 install):**
+1. **Native Plug-and-Play USB Xbox & Bluetooth Gamepad Screen Control (App + Voice Buddy + OS-Wide):**
+   - **Plug in any USB Xbox controller (`Xbox 360`, `Xbox One`, `Xbox Series X|S`, `PowerA`, `PDP`, `8BitDo`, `Logitech`, `Hori`), PlayStation (`DualShock 4` / `DualSense`), Nintendo Switch (`Pro` / `Joy-Con`), or generic USB/Bluetooth gamepad** and control the screen immediately—no reboot or pairing wizard required for wired USB pads!
+   - **Dual Screen-Control Modes in `iLearn` (`:5000`):**
+     - **Full-Screen Analog Pointer Cursor:** Move the **Right Stick** anywhere on screen (or click **`L3` / `R3`** to use the **Left Stick** as a full-screen pointer everywhere; automatic in `Free Draw` & `Trace Letters`). Pointing at any card, game tile, piano key, dropdown, or button automatically highlights it with a glowing ring, and pressing **`A` (or `RT`)** selects, drags, paints, or traces directly under the pointer!
+     - **2D Console Tile-Snap Navigation:** Press the **D-Pad** (or **Left Stick** in default grid mode) to snap the glowing highlight ring cleanly from button to button across all 12 activities, modals, and bottom navigation, and press **`A`** to select, **`B` (or Xbox Guide)** to go Back/Home, **`X`** to hear audio/prompts, **`Y`** to open **Voice Buddy**, **`LB` / `RB`** to switch games (or brush colors), **`View / Select`** for the Controllers/Headsets/Cast hub, and **`Menu / Start`** for Settings.
+   - **Works Outside `iLearn` Too (`Voice Buddy` `:7770` & Native Linux `/dev/uinput` Mouse Daemon):**
+     - **`Voice Buddy` (`:7770/?mode=kids`):** Supports analog screen cursor + D-Pad focus, **`A`** to talk/select, and **`B`** to jump right back to `iLearn`.
+     - **OS-Level `/usr/local/sbin/imac-gamepad-mouse` (`imac-gamepad-mouse.service`):** Drives native Linux `/dev/uinput` mouse movement, Left-Click (`A`), Right-Click (`B`), Enter (`X`), and Scroll (`LB`/`RB`) across `iMacOS` desktop apps and `iLearnOS` external windows (`Movies`/`mpv`, `Parent Console`, `Audio`, `Bluetooth`), while yielding cleanly to Chromium kiosk on `iLearnOS` so buttons never double-click.
+   - **Persistent Kernel Drivers & `udev` Rules:** Automatically loads `xpad`, `joydev`, `uinput`, `uhid`, `hid_playstation`, and `hid_nintendo` on every boot (`/etc/modules-load.d/ilearnos-controllers.conf`) with non-root `MODE="0666"` `evdev` + `joydev` hot-plug rules (`/etc/udev/rules.d/99-ilearnos-peripherals.rules`).
+2. **Guaranteed Automatic Boot-Time Wireless OTA Updates (Triple-Layer):**
+   - Automatically checks `https://raw.githubusercontent.com/Stotteyman/imac-custom-os-ota/main/ilearnos/manifest.json` (with CDN cache-busting and atomic `flock` locking) and installs new updates **automatically whenever the machine loads up**:
+     1. **`systemd` Boot Timer (`OnBootSec=12s` + every `15min`):** Waits up to 120 seconds for Wi-Fi DHCP/DNS readiness before checking and auto-applying.
+     2. **NetworkManager Wi-Fi Hook (`/etc/NetworkManager/dispatcher.d/99-customos-ota`):** Checks 5 seconds after Wi-Fi connects or reconnects.
+     3. **Desktop Load Autostart Hook (`/home/kids/.config/openbox/autostart`):** Runs `sudo -n /usr/local/bin/ilearn-update auto-boot` right after the `iLearn` screen loads up, clearing stale Service Worker caches (while preserving `Local Storage` kid profiles, stars, stickers, and learned words) and refreshing the kiosk live!
+3. **Plug-and-Play USB & Bluetooth Headsets + Multi-Screen TV Casting:**
+   - Automatic speaker + microphone hot-plug switching (`WebAudio`/`HTMLAudio` `setSinkId` + PipeWire/WirePlumber) with a **Kid-Safe 75% Ear Volume Cap**, plus one-tap **Wi-Fi Smart TV / Tablet Live Cast** (`http://<iMac-IP>:5055/cast` with offline SVG QR code) and **HDMI / Mini-DisplayPort TV Mirroring**.
+
+---
+
+## Automatic Upgrade on Your Existing iMac
+
+- **If your iMac is already on `v2.4.0`:** Simply **turn on or reboot the iMac** (or reconnect Wi-Fi)—its boot-time auto-updater will automatically pull **`v2.5.0`** and refresh the screen live!
+- **To trigger immediately without waiting:** Press **`Ctrl + Alt + Shift + P`** -> PIN **`1234`** -> **`OTA-Apply`** (or run `sudo ilearn-update apply --yes`).
+- **Universal One-Line Bootstrap / Repair (from any older v2.0–v2.3 install):**
   ```bash
   curl -fsSL https://is.gd/ilearnfix | bash
   ```
-Once `v2.4.0` is installed, **all future updates (`v2.5.0+`) download and apply automatically whenever the iMac boots up!**
 
 ---
 
-## Fresh Clean Install From the 16 GB Dual-OS Bootable USB Drive
+## Xbox & Gamepad Quick Reference
 
-1. Plug the **Dual-OS v2.2+ Bootable USB drive** and a wired **USB keyboard + mouse** into the rear USB ports of the Mid-2010 iMac.
-2. Hold **`Left Alt` (`Option`)** immediately at the startup chime -> select **`EFI Boot`** -> press **`Enter`**.
-3. Choose your operating system on the **Stotteyman Custom OS Suite** boot menu:
-   - **`1`** -> **Install `iLearnOS` — Kids Learning & Voice AI Console (Pick Wi-Fi + Guided Install)**
-   - **`2`** -> **Install `iMacOS` — Voice AI, MCP & OAuth Desktop (Pick Wi-Fi + Guided Install)**
-   - **`3` / `4`** -> **Custom Disk Partitioning / Dual-Boot Mode**
-4. Select your Wi-Fi network and enter your WPA/WPA2 password during setup. On first boot after installation completes, the automatic boot-time OTA service immediately pulls the latest wireless release (`v2.4.0+`) over Wi-Fi!
-
----
-
-## Quick Reference — Logins & Keyboard Shortcuts
-
-### `iLearnOS` (Kids Learning Console)
-- **Kids Session:** Auto-login (`kids`), locked full-screen kiosk (no open web browser).
-- **`🎤 Voice Buddy` Button (or `Win + 5`):** Kid-safe hands-free Voice Tutor.
-- **`Win + 1`:** Return to `iLearn` Learning Console (`http://127.0.0.1:5000`).
-- **`Win + 2`:** Kid-safe Local Movies Library (`/home/kids/Media/Movies` / `\\ilearnos\Movies`).
-- **`Ctrl + Alt + Shift + P`** (Parent PIN: **`1234`**, Linux admin user: `parent` / `ilearn-parent`):
-  - `OTA-Apply` / `OTA-Check` / `Update`, `Wi-Fi`, `AI-Hub` (`http://127.0.0.1:7770`), `Volume`, `Movies`, `Backup`, `PIN`, `Terminal`, `Reboot`, `Poweroff`.
-
-### `iMacOS` (General-Use AI Desktop)
-- **Desktop Login:** `imac` / `imacos-setup-change-me`
-- **`Win + Space`:** Voice AI & Chat Assistant (`http://127.0.0.1:7770/?tab=voice`)
-- **`Win + M`:** Native MCP Server Manager & Encrypted Google/GitHub/AI OAuth Hub (`http://127.0.0.1:7770`)
-- **`Win + T`:** Terminal (`imacos-ai`, `sudo imac-update --now`, `sudo imac-update --status`)
-
----
-
-## Live Wireless OTA Feed & Documentation Index
-
-- **Live OTA Repository:** `https://github.com/Stotteyman/imac-custom-os-ota`
-- **`iLearnOS` Manifest:** `https://raw.githubusercontent.com/Stotteyman/imac-custom-os-ota/main/ilearnos/manifest.json`
-- **`iMacOS` Manifest:** `https://raw.githubusercontent.com/Stotteyman/imac-custom-os-ota/main/imacos/manifest.json`
-- **Detailed Guides (in `docs/` and Google Drive):**
-  - `iLearnOS-v2.4-Architecture-and-Parent-Admin-Guide.md`
-  - `iLearn-App-v2.4-Responsive-UI-Audio-and-Gameplay-Guide.md`
-  - `iMacOS-v2.4-Desktop-Voice-AI-MCP-and-OAuth-Guide.md`
+| Control | Xbox / 8BitDo / XInput | PlayStation | Nintendo Switch | Action |
+| :--- | :--- | :--- | :--- | :--- |
+| **Select / Tap / Paint** | **`A`** (or **`RT`**) | **`✕`** (or **`R2`**) | **`A`** (or **`ZR`**) | Click highlighted/pointed button, flip card, place puzzle piece, or hold to paint & trace |
+| **Back / Home** | **`B`** (or **Xbox Guide**) | **`○`** | **`B`** | Close modal, return to `iLearn` Home (or exit Voice Buddy back to `iLearn`) |
+| **Screen Pointer Cursor** | **Right Stick** *(or click **L3/R3** for Left Stick)* | **Right Stick** | **Right Stick** | Smooth 60-FPS on-screen pointer cursor across the entire screen |
+| **Tile-Snap Highlight** | **D-Pad** / **Left Stick** | **D-Pad** / **Left Stick** | **D-Pad** / **Left Stick** | Snap glowing focus ring between cards, buttons, puzzle slots & piano keys |
+| **Hear / Activity Action** | **`X`** | **`□`** | **`Y`** | Speak prompt aloud, play song, read sentence, or toggle eraser |
+| **Voice Buddy / Secondary** | **`Y`** | **`△`** | **`X`** | Open **🎤 Voice Buddy** AI tutor (or undo/spell inside word games) |
+| **Switch Activity / Color** | **`LB` / `RB`** | **`L1` / `R1`** | **`L` / `R`** | Previous / Next game (or brush colors in Draw & Trace; scroll in OS apps) |
+| **Controllers, Headsets & Cast** | **`View` (Select)** | **`Share`** | **`Minus (-)`** | Open Controllers, Bluetooth Pairing, Headsets & TV Cast Hub |
+| **Settings & Kid Profiles** | **`Menu` (Start)** | **`Options`** | **`Plus (+)`** | Open Settings & Kid Profiles |

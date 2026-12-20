@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# iLearnOS v2.0 Atomic OTA Wi-Fi Updater (with Voice AI, MCP & OAuth Hub component support)
+# iLearnOS v2.5.0 Atomic OTA Wi-Fi Updater
+# (Plug-and-Play USB/Bluetooth Controllers, Headsets, Screen Casting & Voice AI Hub)
 CONF="/etc/ilearn-ota.conf"
 STATE_DIR="/var/lib/ilearn-ota"
 BACKUP_ROOT="/var/backups/ilearn-ota"
@@ -26,7 +27,7 @@ if [[ -f "$CONF" ]]; then
 else
   MANIFEST_URL="https://raw.githubusercontent.com/Stotteyman/imac-custom-os-ota/main/ilearnos/manifest.json"
   RCLONE_REMOTE=""
-  OTA_MODE="check"
+  OTA_MODE="auto"
   KEEP_BACKUPS=3
 fi
 
@@ -38,13 +39,14 @@ fetch_manifest() {
   if [[ -n "${RCLONE_REMOTE:-}" ]] && command -v rclone >/dev/null 2>&1; then
     log "Syncing manifest via rclone: $RCLONE_REMOTE"
     rclone copyto "${RCLONE_REMOTE}/manifest.json" "$out" --quiet
-  elif [[ -n "${MANIFEST_URL:-}" && "$MANIFEST_URL" != *"REPLACE_ME"* ]]; then
-    log "Fetching manifest: $MANIFEST_URL"
-    curl -fsSL --max-time 30 "$MANIFEST_URL" -o "$out"
   else
-    MANIFEST_URL="https://raw.githubusercontent.com/Stotteyman/imac-custom-os-ota/main/ilearnos/manifest.json"
-    log "Fetching default AgorOS OTA manifest: $MANIFEST_URL"
-    curl -fsSL --max-time 30 "$MANIFEST_URL" -o "$out"
+    local target_url="${MANIFEST_URL:-https://raw.githubusercontent.com/Stotteyman/imac-custom-os-ota/main/ilearnos/manifest.json}"
+    [[ "$target_url" == *"REPLACE_ME"* ]] && target_url="https://raw.githubusercontent.com/Stotteyman/imac-custom-os-ota/main/ilearnos/manifest.json"
+    local sep="?"
+    [[ "$target_url" == *"?"* ]] && sep="&"
+    local bust_url="${target_url}${sep}cb=$(date +%s)"
+    log "Fetching manifest: $target_url"
+    curl -fsSL --retry 3 --max-time 30 -H "Cache-Control: no-cache, no-store" -H "Pragma: no-cache" "$bust_url" -o "$out"
   fi
   jq empty "$out" >/dev/null 2>&1 || { log "ERROR: Manifest is not valid JSON."; exit 1; }
   echo "$out"
@@ -72,6 +74,7 @@ create_backup() {
   local bdir="${BACKUP_ROOT}/${stamp}"
   mkdir -p "$bdir"
   [[ -d "$APP_DIR/dist" ]] && cp -a "$APP_DIR/dist" "$bdir/dist"
+  [[ -f "$APP_DIR/serve-local.js" ]] && cp -a "$APP_DIR/serve-local.js" "$bdir/serve-local.js"
   [[ -d "$CONSOLE_DIR" ]] && cp -a "$CONSOLE_DIR" "$bdir/console"
   [[ -d "$KIDS_OPENBOX" ]] && cp -a "$KIDS_OPENBOX" "$bdir/openbox"
   echo "$bdir" > "$STATE_DIR/last_backup"
@@ -96,10 +99,14 @@ do_rollback() {
     cp -a "$target/dist" "$APP_DIR/dist"
     chown -R kids:kids "$APP_DIR/dist" || true
   fi
+  if [[ -f "$target/serve-local.js" ]]; then
+    cp -a "$target/serve-local.js" "$APP_DIR/serve-local.js"
+    chown kids:kids "$APP_DIR/serve-local.js" || true
+  fi
   if [[ -d "$target/console" ]]; then
     rm -rf "$CONSOLE_DIR"
     cp -a "$target/console" "$CONSOLE_DIR"
-    chmod +x "$CONSOLE_DIR"/*.sh || true
+    chmod +x "$CONSOLE_DIR"/*.sh "$CONSOLE_DIR"/*.js 2>/dev/null || true
   fi
   if [[ -d "$target/openbox" ]]; then
     rm -rf "$KIDS_OPENBOX"
@@ -133,6 +140,7 @@ refresh_live_kiosk_if_needed() {
          "/home/kids/.config/chromium-kids/Default/Cache" \
          "/home/kids/.config/chromium-kids/Default/Code Cache" 2>/dev/null || true
   systemctl restart ilearn-server.service 2>/dev/null || true
+  pkill -f "ilearn-cast-bridge.js" 2>/dev/null || true
   if [[ -S /tmp/.X11-unix/X0 ]] && id kids >/dev/null 2>&1; then
     pkill -f "chromium.*kiosk" 2>/dev/null || true
     sleep 1
@@ -142,7 +150,7 @@ refresh_live_kiosk_if_needed() {
 
 apply_app() {
   local mfile="$1"
-  local ver url sha hc cu
+  local ver url sha hc cur
   ver="$(jq -r '.components.ilearn_app.version // empty' "$mfile")"
   url="$(jq -r '.components.ilearn_app.url // empty' "$mfile")"
   sha="$(jq -r '.components.ilearn_app.sha256 // empty' "$mfile")"
@@ -184,7 +192,7 @@ apply_app() {
 
 apply_configs() {
   local mfile="$1"
-  local ver url sha cu
+  local ver url sha cur
   ver="$(jq -r '.components.console_configs.version // empty' "$mfile")"
   url="$(jq -r '.components.console_configs.url // empty' "$mfile")"
   sha="$(jq -r '.components.console_configs.sha256 // empty' "$mfile")"
@@ -203,23 +211,63 @@ apply_configs() {
   tar -xzf "$archive" -C "$stage"
 
   if [[ -d "$stage/console" ]]; then
+    mkdir -p "$CONSOLE_DIR"
     cp -a "$stage/console/." "$CONSOLE_DIR/"
-    chmod +x "$CONSOLE_DIR"/*.sh || true
+    chmod +x "$CONSOLE_DIR"/*.sh "$CONSOLE_DIR"/*.js 2>/dev/null || true
   fi
   if [[ -d "$stage/openbox" ]]; then
+    mkdir -p "$KIDS_OPENBOX"
     cp -a "$stage/openbox/." "$KIDS_OPENBOX/"
     chown -R kids:kids "$KIDS_OPENBOX" || true
     chmod +x "$KIDS_OPENBOX/autostart" 2>/dev/null || true
     su - kids -c "DISPLAY=:0 openbox --reconfigure" >/dev/null 2>&1 || true
   fi
+  # v2.5.0 System-Level Plug-and-Play udev, Bluetooth, WirePlumber & LAN Cast hooks
+  if [[ -d "$stage/system" ]]; then
+    if [[ -f "$stage/system/99-ilearnos-peripherals.rules" ]]; then
+      mkdir -p /etc/udev/rules.d
+      cp -a "$stage/system/99-ilearnos-peripherals.rules" /etc/udev/rules.d/99-ilearnos-peripherals.rules
+      udevadm control --reload-rules 2>/dev/null || true
+      udevadm trigger --action=change --subsystem-match=input 2>/dev/null || true
+      udevadm trigger --action=change --subsystem-match=usb 2>/dev/null || true
+      udevadm trigger --action=change --subsystem-match=hidraw 2>/dev/null || true
+    fi
+    if [[ -f "$stage/system/50-ilearnos-headset-autoswitch.conf" ]]; then
+      mkdir -p /etc/wireplumber/wireplumber.conf.d /home/kids/.config/wireplumber/wireplumber.conf.d
+      cp -a "$stage/system/50-ilearnos-headset-autoswitch.conf" /etc/wireplumber/wireplumber.conf.d/50-ilearnos-headset-autoswitch.conf
+      cp -a "$stage/system/50-ilearnos-headset-autoswitch.conf" /home/kids/.config/wireplumber/wireplumber.conf.d/50-ilearnos-headset-autoswitch.conf
+      chown -R kids:kids /home/kids/.config/wireplumber 2>/dev/null || true
+    fi
+    if [[ -f "$stage/system/bluetooth-main.conf" && -d /etc/bluetooth ]]; then
+      cp -a "$stage/system/bluetooth-main.conf" /etc/bluetooth/main.conf
+      rfkill unblock bluetooth 2>/dev/null || true
+      systemctl restart bluetooth.service 2>/dev/null || true
+    fi
+    if [[ -f "$stage/system/serve-local.js" && -d "$APP_DIR" ]]; then
+      cp -a "$stage/system/serve-local.js" "$APP_DIR/serve-local.js"
+      chown kids:kids "$APP_DIR/serve-local.js" 2>/dev/null || true
+    fi
+    if id kids >/dev/null 2>&1; then
+      for grp in audio video netdev bluetooth plugdev input; do
+        getent group "$grp" >/dev/null 2>&1 && usermod -aG "$grp" kids 2>/dev/null || true
+      done
+    fi
+    mkdir -p /etc/modules-load.d
+    printf '%s\n' xpad joydev uinput uhid usbhid hid_generic hid_playstation hid_nintendo > /etc/modules-load.d/ilearnos-controllers.conf
+    for mod in xpad joydev uinput uhid hid_playstation hid_nintendo; do
+      modprobe "$mod" 2>/dev/null || true
+    done
+    chmod 0666 /dev/input/js* /dev/uinput 2>/dev/null || true
+  fi
+
   echo "$ver" > "$STATE_DIR/configs_version"
   UPDATED_ANY=1
-  log "Successfully updated console configs to v${ver}."
+  log "Successfully updated console & peripheral configs to v${ver}."
 }
 
 apply_ai_hub() {
   local mfile="$1"
-  local ver url sha llm_url llm_sha cu
+  local ver url sha llm_url llm_sha cur
   ver="$(jq -r '.components.ai_hub.version // empty' "$mfile")"
   url="$(jq -r '.components.ai_hub.url // empty' "$mfile")"
   sha="$(jq -r '.components.ai_hub.sha256 // empty' "$mfile")"
@@ -273,7 +321,8 @@ case "$CMD" in
     echo "  Configs version: $(cat "$STATE_DIR/configs_version" 2>/dev/null || echo 'initial')"
     echo "  Voice AI Hub:    $(cat "$STATE_DIR/ai_hub_version" 2>/dev/null || echo 'not installed')"
     ;;
-  check)
+  check|auto-boot)
+    [[ "$CMD" == "auto-boot" ]] && OTA_AUTO_TRIGGER=1
     M="$(fetch_manifest)"
     CUR_APP="$(cat "$STATE_DIR/app_version" 2>/dev/null || echo '0.0.0')"
     CUR_CFG="$(cat "$STATE_DIR/configs_version" 2>/dev/null || echo '0.0.0')"
@@ -291,13 +340,18 @@ case "$CMD" in
     [[ "$REM_APP" != "none" && "$REM_APP" != "$CUR_APP" ]] && NEED_UPD=1
     [[ "$REM_CFG" != "none" && "$REM_CFG" != "$CUR_CFG" ]] && NEED_UPD=1
     [[ "$REM_AI"  != "none" && "$REM_AI"  != "$CUR_AI"  ]] && NEED_UPD=1
-    if [[ "$NEED_UPD" -eq 1 && "${OTA_MODE:-check}" == "auto" && ( -n "${INVOCATION_ID:-}" || "${OTA_AUTO_TRIGGER:-0}" == "1" ) ]]; then
+    if [[ "$NEED_UPD" -eq 1 && "${OTA_MODE:-auto}" == "auto" && ( -n "${INVOCATION_ID:-}" || "${OTA_AUTO_TRIGGER:-0}" == "1" ) ]]; then
       log "New wireless OTA release detected on boot/timer — applying automatically..."
       exec "$0" apply --yes
     fi
     ;;
   apply)
     if [[ $EUID -ne 0 ]]; then log "ERROR: Run apply as root (sudo ilearn-update apply)"; exit 1; fi
+    exec 9>/run/ilearn-ota.lock
+    if ! flock -n 9; then
+      log "Another ilearn-update apply is already in progress; exiting cleanly."
+      exit 0
+    fi
     M="$(fetch_manifest)"
     create_backup
     if [[ "$FLAG" != "--yes" ]]; then

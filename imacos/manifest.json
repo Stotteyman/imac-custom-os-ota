@@ -3,8 +3,8 @@
   "os_name": "iMacOS",
   "edition": "general-use",
   "channel": "stable",
-  "version": "2.4.0",
-  "release_date": "2026-12-17",
+  "version": "2.5.0",
+  "release_date": "2026-12-19",
   "target_hardware": "imac-mid-2010",
   "compatible_models": [
     "iMac11,2 (21.5-inch, Mid 2010)",
@@ -12,24 +12,24 @@
   ],
   "min_base_version": "1.0.0",
   "rollback_safe": true,
-  "changelog": "v2.4.0 Boot-Time Auto-OTA, Thermal Guard & Fast Voice AI: Automatically checks and applies wireless OTA updates at boot (OnBootSec=18s + NetworkManager Wi-Fi hook + every 30m), keeps the iMac cool with proactive 3-fan AppleSMC control, and serves fast offline/online Voice AI.",
+  "changelog": "v2.5.0 Native USB Xbox & Gamepad OS Screen Control + Boot Auto-OTA: Adds native Linux /dev/uinput USB Xbox, PlayStation, Switch & generic gamepad screen cursor + click/scroll daemon, plug-and-play udev rules & persistent xpad/uinput kernel modules, gamepad navigation in Voice AI Hub, and cache-busted boot-time automatic wireless OTA updates.",
   "publisher": "AgorOS Official OTA Feed",
   "artifacts": [
     {
       "id": "imac-update-bin",
-      "description": "Upgrade imac-update OTA client",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.4.0/imac-update",
-      "sha256": "1fadfbc316ee4f34b509501425858ae893e80a35345b323a264110a9cea271d9",
-      "size_bytes": 8466,
+      "description": "Upgrade imac-update OTA client (cache-busted + flock safe)",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.5.0/imac-update",
+      "sha256": "a37721956b54b26e0e1f4b4c3a7905b9b6321eb2ce395eacaf2c385a516bca26",
+      "size_bytes": 8783,
       "install_target": "/usr/local/bin/imac-update",
       "post_install_cmd": "chmod 0755 /usr/local/bin/imac-update"
     },
     {
       "id": "imac-ai-hub-core",
-      "description": "v2.4.0 Boot-Time Auto-OTA, Fast Voice AI Hub, Warm Piper Neural Voice, Thermal Guard & Lightweight Chromium",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.4.0/imac-ai-hub-core-v2.4.0.tar.gz",
-      "sha256": "eb3ffe7d821f2b5667078fafc1568da598ba8d4acd5e1c41dd9243fd1ae7f1cd",
-      "size_bytes": 126308260,
+      "description": "v2.5.0 Native USB Xbox/Gamepad Screen Pointer, Boot Auto-OTA, Fast Voice AI & Thermal Guard",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.5.0/imac-ai-hub-core-v2.5.0.tar.gz",
+      "sha256": "bb27c05179c0304c52584f808071de641c313d5b471642d4079fd3f8b59489ce",
+      "size_bytes": 126331958,
       "install_target": "/opt/imac-ai-hub",
       "post_install_cmd": "bash /opt/imac-ai-hub/install-ota-hook.sh --edition imacos"
     }
