@@ -3,33 +3,35 @@
   "os_name": "iMacOS",
   "edition": "general-use",
   "channel": "stable",
-  "version": "2.5.1",
-  "release_date": "2026-12-20",
-  "target_hardware": "imac-mid-2010",
+  "version": "2.6.0",
+  "release_date": "2026-12-21",
+  "target_hardware": "all",
   "compatible_models": [
-    "iMac11,2 (21.5-inch, Mid 2010)",
-    "iMac11,3 (27-inch, Mid 2010)"
+    "Intel N95 / N100 / N150 / Celeron J4125 Micro-PCs",
+    "AMD Ryzen / Athlon Mini-PCs & Low-Power Desktops",
+    "Worldwide Budget / Donated Laptops & Desktops (2 GB+ RAM, Core 2 Duo+, BIOS & UEFI)",
+    "Apple iMac11,2 / iMac11,3 / iMac10,1 / iMac12,x (Apple EFI GOP)"
   ],
   "min_base_version": "1.0.0",
   "rollback_safe": true,
-  "changelog": "v2.5.1 Wireless Bluetooth Pairing & USB Controller GIP Power-On Fix: Promotes hardware bridge to root ilearn-peripherals.service with persistent BlueZ NoInputNoOutput SSP auto-confirm agent, /etc/bluetooth/input.conf ClassicBondedOnly=false & L2CAP disable_ertm=1; adds imac-usb-gip.service for Xbox One/Series USB GIP power-on + white Guide LED handshake, USB autosuspend lock & 100mA keyboard-hub diagnostics; and adds 60-FPS Kernel-Direct /dev/input/js* SSE streaming.",
-  "publisher": "AgorOS Official OTA Feed",
+  "changelog": "v2.6.0 Global Multi-Language (9 Languages incl. Hebrew RTL), Native WhatsApp Calling, Zero-Text Branded Boot & Universal Micro-PC Release: (1) Eliminates blank black screens and kernel console text from GRUB through Plymouth, fb0, LightDM Xsetup & Openbox curtain; (2) Native WhatsApp Web voice/video calling with Chromium managed webcam/mic policy, 1-click 1.4x QR zoom, 1-click 8-digit phone-code pairing & persistent profile; (3) Full 9-language UI & Voice AI (en, es, fr, pt, de, zh, ar RTL, hi, he Hebrew RTL) synchronized with OS Main Language; (4) Universal x86_64 Micro-PC support with zram0 swap, pre-SSE4.2 CPU safety guard, and DMI-conditional KMS.",
+  "publisher": "AgorOS Official OTA Feed — Dea Vinci Co.",
   "artifacts": [
     {
       "id": "imac-update-bin",
       "description": "Upgrade imac-update OTA client (cache-busted + flock safe)",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.5.1/imac-update",
-      "sha256": "a37721956b54b26e0e1f4b4c3a7905b9b6321eb2ce395eacaf2c385a516bca26",
-      "size_bytes": 8783,
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.6.0/imac-update",
+      "sha256": "e7f9b7f3e99fed1351b7db8afef26c3e2fc73e1b29286f84c9ce167eae165333",
+      "size_bytes": 9134,
       "install_target": "/usr/local/bin/imac-update",
       "post_install_cmd": "chmod 0755 /usr/local/bin/imac-update"
     },
     {
       "id": "imac-ai-hub-core",
-      "description": "v2.5.1 USB GIP Power-On, Persistent Root BlueZ Pairing, Gamepad Screen Pointer, Voice AI & Thermal Guard",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.5.1/imac-ai-hub-core-v2.5.1.tar.gz",
-      "sha256": "3ba4320bf1b20d08b126a27390f91414308dd6facdeada3a116d72a04a23efdc",
-      "size_bytes": 126369769,
+      "description": "v2.6.0 Zero-Text Branded Boot, WhatsApp Companion, 9-Language Voice AI, zram0 & Universal PC Tuner",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.6.0/imac-ai-hub-core-v2.6.0.tar.gz",
+      "sha256": "4fbfbdc03cd32cc3cc8852539974bf87f42dcfdfd5be71268a77de022075d9b8",
+      "size_bytes": 126796242,
       "install_target": "/opt/imac-ai-hub",
       "post_install_cmd": "bash /opt/imac-ai-hub/install-ota-hook.sh --edition imacos"
     }

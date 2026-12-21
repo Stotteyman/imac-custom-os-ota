@@ -1,8 +1,18 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# iLearnOS v2.5.1 Atomic OTA Wi-Fi Updater
-# (Plug-and-Play USB/Bluetooth Controllers, Headsets, Screen Casting & Voice AI Hub)
+# iLearnOS v2.6.0 Atomic OTA Wi-Fi Updater
+# (Zero-Text Branded Boot, 9 Languages + Speaking Academy, Native WhatsApp & Universal PCs)
+version_gt() {
+  local a="${1#v}" b="${2#v}"
+  [[ -n "$a" && "$a" != "none" ]] || return 1
+  [[ "$a" != "$b" ]] || return 1
+  if command -v dpkg >/dev/null 2>&1; then
+    dpkg --compare-versions "$a" gt "$b"
+    return $?
+  fi
+  [[ "$(printf '%s\n%s\n' "$b" "$a" | sort -V | tail -n1)" == "$a" ]]
+}
 CONF="/etc/ilearn-ota.conf"
 STATE_DIR="/var/lib/ilearn-ota"
 BACKUP_ROOT="/var/backups/ilearn-ota"
@@ -164,7 +174,10 @@ apply_app() {
   cur="$(cat "$STATE_DIR/app_version" 2>/dev/null || echo '0.0.0')"
 
   [[ -z "$url" ]] && return 0
-  [[ "$ver" == "$cur" ]] && { log "iLearn app already at v${ver}."; return 0; }
+  if [[ "$ver" == "$cur" ]] || { [[ "$FLAG" != "--force" && "$cur" != "0.0.0" ]] && ! version_gt "$ver" "$cur"; }; then
+    log "iLearn app already at v${cur} (remote v${ver})."
+    return 0
+  fi
 
   local archive="$TMP_DIR/ilearn-dist.tar.gz"
   log "Downloading iLearn app v${ver}..."
@@ -205,7 +218,10 @@ apply_configs() {
   cur="$(cat "$STATE_DIR/configs_version" 2>/dev/null || echo '0.0.0')"
 
   [[ -z "$url" ]] && return 0
-  [[ "$ver" == "$cur" ]] && { log "Console configs already at v${ver}."; return 0; }
+  if [[ "$ver" == "$cur" ]] || { [[ "$FLAG" != "--force" && "$cur" != "0.0.0" ]] && ! version_gt "$ver" "$cur"; }; then
+    log "Console configs already at v${cur} (remote v${ver})."
+    return 0
+  fi
 
   local archive="$TMP_DIR/configs.tar.gz"
   log "Downloading console configs v${ver}..."
@@ -258,6 +274,12 @@ apply_configs() {
       cp -a "$stage/system/serve-local.js" "$APP_DIR/serve-local.js"
       chown kids:kids "$APP_DIR/serve-local.js" 2>/dev/null || true
     fi
+    if [[ -f "$stage/system/ilearnos-whatsapp-media.json" ]]; then
+      mkdir -p /etc/chromium/policies/managed /etc/opt/chrome/policies/managed
+      cp -a "$stage/system/ilearnos-whatsapp-media.json" /etc/chromium/policies/managed/ilearnos-whatsapp-media.json
+      cp -a "$stage/system/ilearnos-whatsapp-media.json" /etc/opt/chrome/policies/managed/ilearnos-whatsapp-media.json
+    fi
+    chmod 0666 /dev/video* 2>/dev/null || true
     if id kids >/dev/null 2>&1; then
       for grp in audio video netdev bluetooth plugdev input; do
         getent group "$grp" >/dev/null 2>&1 && usermod -aG "$grp" kids 2>/dev/null || true
@@ -287,8 +309,8 @@ apply_ai_hub() {
   cur="$(cat "$STATE_DIR/ai_hub_version" 2>/dev/null || echo '0.0.0')"
 
   [[ -z "$url" ]] && return 0
-  if [[ "$ver" == "$cur" && -f "$AI_HUB_DIR/server.js" ]]; then
-    log "Voice AI, MCP & OAuth Hub already at v${ver}."
+  if [[ -f "$AI_HUB_DIR/server.js" ]] && { [[ "$ver" == "$cur" ]] || { [[ "$FLAG" != "--force" && "$cur" != "0.0.0" ]] && ! version_gt "$ver" "$cur"; }; }; then
+    log "Voice AI, MCP & OAuth Hub already at v${cur} (remote v${ver})."
     return 0
   fi
 
@@ -348,9 +370,9 @@ case "$CMD" in
     echo "  Console Configs: $CUR_CFG -> $REM_CFG"
     echo "  Voice AI Hub:    $CUR_AI -> $REM_AI"
     NEED_UPD=0
-    [[ "$REM_APP" != "none" && "$REM_APP" != "$CUR_APP" ]] && NEED_UPD=1
-    [[ "$REM_CFG" != "none" && "$REM_CFG" != "$CUR_CFG" ]] && NEED_UPD=1
-    [[ "$REM_AI"  != "none" && "$REM_AI"  != "$CUR_AI"  ]] && NEED_UPD=1
+    version_gt "$REM_APP" "$CUR_APP" && NEED_UPD=1
+    version_gt "$REM_CFG" "$CUR_CFG" && NEED_UPD=1
+    version_gt "$REM_AI"  "$CUR_AI"  && NEED_UPD=1
     if [[ "$NEED_UPD" -eq 1 && "${OTA_MODE:-auto}" == "auto" && ( -n "${INVOCATION_ID:-}" || "${OTA_AUTO_TRIGGER:-0}" == "1" ) ]]; then
       log "New wireless OTA release detected on boot/timer — applying automatically..."
       exec "$0" apply --yes
@@ -365,7 +387,7 @@ case "$CMD" in
     fi
     M="$(fetch_manifest)"
     create_backup
-    if [[ "$FLAG" != "--yes" ]]; then
+    if [[ "$FLAG" != "--yes" && "$FLAG" != "--force" ]]; then
       echo "Ready to apply OTA update $(jq -r '.os_release' "$M"). Proceed? [y/N]"
       read -r ANS
       [[ "${ANS,,}" == "y" ]] || exit 0
