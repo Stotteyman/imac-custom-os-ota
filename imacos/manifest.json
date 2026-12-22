@@ -3,7 +3,7 @@
   "os_name": "iMacOS",
   "edition": "general-use",
   "channel": "stable",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "release_date": "2026-12-22",
   "target_hardware": "all",
   "compatible_models": [
@@ -14,13 +14,13 @@
   ],
   "min_base_version": "1.0.0",
   "rollback_safe": true,
-  "changelog": "v3.2.0 Controller, Keyboard Parent Menu, Gather The Crown 3D & Emulators Update: (1) Fixes Xbox USB (xpad/new_id + 4.5s kernel yield + Series X|S 0x40 chunked GIP ACK) and Xbox Bluetooth LE pairing (NoInputNoOutput agent, live LE scan during Pair, HOGP 00001812 UUID, default auto-pair/wake watchdog, BLE KEY_BACK/KEY_HOMEPAGE); (2) Full physical keyboard support in Parent Control Menu + 5-minute zero-touch background OTA timers; (3) Offline Gather The Crown 3D + independent gtc-patch live game patcher; (4) Seamless zero-picker Dolphin (GameCube/Wii) & RetroArch console emulation.",
+  "changelog": "v3.3.0 Dea Vinci 20-Game Native Arcade + Gather The Crown v1.1.0 Full Control Port + Verified Dolphin & Animal Crossing Installer: (1) 20 original learning & fun native games in paginated GamesHub (<=6 cards/view); (2) GTC v1.1.0 full Xbox W3C/Linux xpad + overlay nav + gtc-key-forward + Touch HUD + applesmc isolation; (3) Reliable systemd Dolphin installer, 4-depth GameCube magic scanner, .zip extraction, and browser ROM upload.",
   "publisher": "AgorOS Official OTA Feed — Dea Vinci Co.",
   "artifacts": [
     {
       "id": "imac-update-bin",
       "description": "Upgrade imac-update OTA client",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.2.0/imac-update",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.3.0/imac-update",
       "sha256": "e7f9b7f3e99fed1351b7db8afef26c3e2fc73e1b29286f84c9ce167eae165333",
       "size_bytes": 9134,
       "install_target": "/usr/local/bin/imac-update",
@@ -28,10 +28,10 @@
     },
     {
       "id": "imac-ai-hub-core",
-      "description": "v3.2.0 Xbox USB/BT Fix, Keyboard Parent Menu, Zero-Picker Emulators & GTC Live Patcher",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.2.0/imac-ai-hub-core-v3.2.0.tar.gz",
-      "sha256": "41c3a223da71eaa9d2b906821be9cf78e1b90ee5b1608d71dd2a236cf1ea1a35",
-      "size_bytes": 126914879,
+      "description": "v3.3.0 Native Arcade, GTC v1.1.0 Control Port, Dolphin ROM Uploader & AI Hub",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.3.0/imac-ai-hub-core-v3.3.0.tar.gz",
+      "sha256": "c881c0e34aeb8e19890d978088ec287bfa64ea5e99857d349662bea1c07a556e",
+      "size_bytes": 126921209,
       "install_target": "/opt/imac-ai-hub",
       "post_install_cmd": "bash /opt/imac-ai-hub/install-ota-hook.sh --edition imacos"
     }
