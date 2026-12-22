@@ -235,7 +235,24 @@ apply_configs() {
   if [[ -d "$stage/console" ]]; then
     mkdir -p "$CONSOLE_DIR"
     cp -a "$stage/console/." "$CONSOLE_DIR/"
-    chmod +x "$CONSOLE_DIR"/*.sh "$CONSOLE_DIR"/*.js 2>/dev/null || true
+    chmod +x "$CONSOLE_DIR"/*.sh "$CONSOLE_DIR"/*.js "$CONSOLE_DIR"/customos-*/*.js 2>/dev/null || true
+    rm -f /run/ilearn-parent-browser-allowed 2>/dev/null || true
+    pkill -TERM -f "nm-applet" 2>/dev/null || true
+    pkill -TERM -f "chromium-parent-browser" 2>/dev/null || true
+    if [[ -f "$CONSOLE_DIR/ilearn-browser-guard.sh" ]]; then
+      install -m 0755 "$CONSOLE_DIR/ilearn-browser-guard.sh" /usr/local/bin/ilearn-browser-guard
+      ln -sf /usr/local/bin/ilearn-browser-guard /usr/local/bin/xdg-open
+      ln -sf /usr/local/bin/ilearn-browser-guard /usr/local/bin/x-www-browser
+      ln -sf /usr/local/bin/ilearn-browser-guard /usr/local/bin/sensible-browser
+      update-alternatives --install /usr/bin/x-www-browser x-www-browser /usr/local/bin/ilearn-browser-guard 999 >/dev/null 2>&1 || true
+      update-alternatives --set x-www-browser /usr/local/bin/ilearn-browser-guard >/dev/null 2>&1 || true
+      update-alternatives --install /usr/bin/gnome-www-browser gnome-www-browser /usr/local/bin/ilearn-browser-guard 999 >/dev/null 2>&1 || true
+      update-alternatives --set gnome-www-browser /usr/local/bin/ilearn-browser-guard >/dev/null 2>&1 || true
+    fi
+    if [[ -f "$CONSOLE_DIR/ilearn-chromium-wrapper.sh" ]]; then
+      install -m 0755 "$CONSOLE_DIR/ilearn-chromium-wrapper.sh" /usr/local/bin/chromium
+      sed -i 's|/usr/bin/chromium|/usr/local/bin/chromium|g' /usr/share/applications/chromium*.desktop 2>/dev/null || true
+    fi
   fi
   if [[ -d "$stage/openbox" ]]; then
     mkdir -p "$KIDS_OPENBOX"
@@ -279,6 +296,11 @@ apply_configs() {
       cp -a "$stage/system/ilearnos-whatsapp-media.json" /etc/chromium/policies/managed/ilearnos-whatsapp-media.json
       cp -a "$stage/system/ilearnos-whatsapp-media.json" /etc/opt/chrome/policies/managed/ilearnos-whatsapp-media.json
     fi
+    if [[ -f "$stage/system/ilearnos-kidsafe-policy.json" ]]; then
+      mkdir -p /etc/chromium/policies/managed /etc/opt/chrome/policies/managed
+      cp -a "$stage/system/ilearnos-kidsafe-policy.json" /etc/chromium/policies/managed/ilearnos-kidsafe-policy.json
+      cp -a "$stage/system/ilearnos-kidsafe-policy.json" /etc/opt/chrome/policies/managed/ilearnos-kidsafe-policy.json
+    fi
     chmod 0666 /dev/video* 2>/dev/null || true
     if id kids >/dev/null 2>&1; then
       for grp in audio video netdev bluetooth plugdev input; do
@@ -291,6 +313,9 @@ apply_configs() {
       modprobe "$mod" 2>/dev/null || true
     done
     chmod 0666 /dev/input/js* /dev/uinput /dev/uhid 2>/dev/null || true
+    if [[ -f /proc/bus/input/devices ]]; then
+      awk '/Handlers=.*js[0-9]+/{for(i=1;i<=NF;i++) if($i~/^event[0-9]+$/) print "/dev/input/"$i}' /proc/bus/input/devices | xargs -r chmod 0666 2>/dev/null || true
+    fi
   fi
 
   echo "$ver" > "$STATE_DIR/configs_version"

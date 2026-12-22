@@ -1,25 +1,25 @@
 {
   "schema_version": "2.0",
-  "os_release": "2026.12.22-v3.3.0",
+  "os_release": "2026.12.22-v3.4.0",
   "channel": "stable",
-  "released_at": "2026-12-22T15:00:00-05:00",
-  "notes": "v3.3.0 Dea Vinci 20-Game Native Arcade + Gather The Crown v1.1.0 Full Control Port + Verified Dolphin & Animal Crossing Installer (Dea Vinci Co. — Founder: Deanza McCullouch).",
+  "released_at": "2026-12-22T18:00:00-05:00",
+  "notes": "v3.4.0 Bluetooth Scan/Pair Fix, Plug-and-Play USB Controller Fix, Kid-Safe DuckDuckGo Browser Lockdown & Parent Browser Gate [G] (Dea Vinci Co. — Founder: Deanza McCullouch).",
   "components": {
     "ilearn_app": {
-      "version": "3.3.0",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.3.0/ilearn-dist-3.3.0.tar.gz",
-      "sha256": "e38702b89cf60f113dd7de1007cfc30c038707da51c5091da1e07dcef3b5d78c",
+      "version": "3.4.0",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.4.0/ilearn-dist-3.4.0.tar.gz",
+      "sha256": "e6787be353a0338fc16c13677c34ba131af80c7ef0bff75937f17621d5f786d0",
       "health_check_url": "http://127.0.0.1:5000/"
     },
     "console_configs": {
-      "version": "3.3.0",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.3.0/ilearn-configs-3.3.0.tar.gz",
-      "sha256": "223e65361064801f5d72fb2465540a0a7a3269bef0bc88bffb9cdb7263b4fb63"
+      "version": "3.4.0",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.4.0/ilearn-configs-3.4.0.tar.gz",
+      "sha256": "93744736f4e359cfca88d6719f21c242a6e451e4cd12afaf59849aad595a7728"
     },
     "ai_hub": {
-      "version": "3.3.0",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.3.0/imac-ai-hub-core-v3.3.0.tar.gz",
-      "sha256": "c881c0e34aeb8e19890d978088ec287bfa64ea5e99857d349662bea1c07a556e"
+      "version": "3.4.0",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.4.0/imac-ai-hub-core-v3.4.0.tar.gz",
+      "sha256": "117c0b7c5f65f3472cc0c1cfb3f3fa1ed035cbfedd3415f1c934ac3692e35f69"
     },
     "os_packages": {
       "apply_security_updates": false
