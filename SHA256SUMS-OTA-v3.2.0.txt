@@ -1,0 +1,7 @@
+16b400cd946f6a311701f11387c0df7b589575269b4248d89c2043a4d393c4e6  gather-the-crown-v1.0.0.tar.gz
+8035cabaa7165ea0bb157589e75c3a5eebadf29a38c2cbfc89ed9e35b22a1f77  gtc-patch
+e058f5b626d56d61eb903ee04ccddea64c3194933c584c4256fac707ce2f133c  ilearn-configs-3.2.0.tar.gz
+cb0fbcd673a24746861b05106a1ff74ab2f0cfd3da4a43b0ffd931f0f9dd9f3a  ilearn-dist-3.2.0.tar.gz
+1cc45c05628bf4c48c3ceae1402e44fd2daa99585125ce3c788ad116e1a9745a  ilearn-update
+41c3a223da71eaa9d2b906821be9cf78e1b90ee5b1608d71dd2a236cf1ea1a35  imac-ai-hub-core-v3.2.0.tar.gz
+e7f9b7f3e99fed1351b7db8afef26c3e2fc73e1b29286f84c9ce167eae165333  imac-update

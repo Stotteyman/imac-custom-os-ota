@@ -1,25 +1,25 @@
 {
   "schema_version": "2.0",
-  "os_release": "2026.12.22-v3.1.0",
+  "os_release": "2026.12.22-v3.2.0",
   "channel": "stable",
-  "released_at": "2026-12-22T09:30:00-05:00",
-  "notes": "v3.1.0 Interactive, Casting & Controller Update (Dea Vinci Co. — Founder: Deanza McCullouch): (1) Direct BlueZ 5 D-Bus pairing agent + kernel evdev BT HID support so wireless Xbox/PlayStation/Switch controllers pair reliably without drops; (2) Nearby Wi-Fi Smart TV & Monitor discovery (DLNA/SSDP, Chromecast, AirPlay, CustomOS, HDMI) with 1-click live MJPEG/TS casting; (3) Built-in persistent YouTube Kids launcher with saved parent email + glitch-free full-screen Kodi with native gamepad navigation across Kodi, YT Kids & WhatsApp; (4) Camera Play (Bubble Pop, Catch Treats, Freeze Dance) & Voice Arcade (Voice Rocket, Magic Word, Parrot Echo) + microphone speech controls in Language Academy, Sight Words & Easy Math.",
+  "released_at": "2026-12-22T12:30:00-05:00",
+  "notes": "v3.2.0 Concise 4-World UI, Xbox USB/BT Fix, Keyboard Parent Menu, Gather The Crown 3D + Live Patcher & Seamless Emulators (Dea Vinci Co. — Founder: Deanza McCullouch): (1) Xbox USB xpad/new_id + Series X|S GIP & BlueZ BLE NoInputNoOutput auto-pair fix; (2) Physical keyboard control on Parent Control Menu + 5-minute automatic OTA updates; (3) Offline Gather The Crown 3D adventure integrated into Games & Worlds with live patching; (4) Seamless zero-picker Dolphin GameCube/Wii & RetroArch emulators; (5) Concise 4-World Home, 3-pill Header, and 4-tab Bottom Bar.",
   "components": {
     "ilearn_app": {
-      "version": "3.1.0",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.1.0/ilearn-dist-3.1.0.tar.gz",
-      "sha256": "3e5b83d8cdda7174fd992a44f8d30a590c88fe7fd6a944c8ee44d6070257d8f2",
+      "version": "3.2.0",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.2.0/ilearn-dist-3.2.0.tar.gz",
+      "sha256": "cb0fbcd673a24746861b05106a1ff74ab2f0cfd3da4a43b0ffd931f0f9dd9f3a",
       "health_check_url": "http://127.0.0.1:5000/"
     },
     "console_configs": {
-      "version": "3.1.0",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.1.0/ilearn-configs-3.1.0.tar.gz",
-      "sha256": "4d6061310e4f51a70c8cb6cb5cf90f919c230732427064fb19c517619631f6cf"
+      "version": "3.2.0",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.2.0/ilearn-configs-3.2.0.tar.gz",
+      "sha256": "e058f5b626d56d61eb903ee04ccddea64c3194933c584c4256fac707ce2f133c"
     },
     "ai_hub": {
-      "version": "3.1.0",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.1.0/imac-ai-hub-core-v3.1.0.tar.gz",
-      "sha256": "721c40faab3f7f539937f59c3effeb4df22dfe08e41ee0821bf04817dfd61ebb"
+      "version": "3.2.0",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.2.0/imac-ai-hub-core-v3.2.0.tar.gz",
+      "sha256": "41c3a223da71eaa9d2b906821be9cf78e1b90ee5b1608d71dd2a236cf1ea1a35"
     },
     "os_packages": {
       "apply_security_updates": false

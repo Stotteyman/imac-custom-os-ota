@@ -1,27 +1,26 @@
-# Custom OS Suite v3.1.0 — `iLearnOS` (Dea Vinci Co. Kids Learning OS) & `iMacOS` (Universal AI, Cast, Comms & MCP Desktop)
+# Custom OS Suite v3.2.0 — `iLearnOS` (Dea Vinci Co. Kids Learning OS) & `iMacOS` (Universal AI, Cast, Comms & MCP Desktop)
 
 Built on official **Debian 13.8.0 ("Trixie") `amd64`** with Universal **Legacy MBR BIOS + 64-bit/32-bit UEFI + Apple-EFI Hybrid Boot** for **present-day Micro-PCs** (Intel N95/N100/N150, Celeron, AMD Ryzen/Athlon), **affordable / donated worldwide computers** (`2 GB+ RAM`, `16 GB+` storage, pre-SSE4.2 Core 2 Duo / Pentium / Atom), and **Mid-2010 Apple iMacs** (`iMac11,2` / `iMac11,3`).
 
-- **`iLearnOS 3.1` (Kids Interactive Learning Console):** Founded and designed by **Deanza McCullouch** (**Dea Vinci Co.** — *"That's another Good iDeaR™"*). Dedicated, kid-safe learning OS with **15 learning & interactive games** (including **Camera Play** and **Voice Arcade**), **9 full languages including Hebrew (`עברית`) RTL**, **Direct BlueZ Bluetooth Controller Pairing**, **Wi-Fi Smart TV/Monitor Casting**, **Persistent YouTube Kids + Glitch-Free Kodi with Full Controller Control**, **Native WhatsApp & Apple FaceTime/iMessage/iCloud Hub**, and **Deep Branded Boot**.
-- **`iMacOS 3.1` (Universal Voice AI, Cast, Comms & MCP Desktop):** Clean lightweight Openbox desktop with `tint2` glass dock, OS-wide per-app gamepad mouse/10-foot control, Direct BlueZ Bluetooth daemon, Wi-Fi TV Casting, **YouTube Kids & Kodi** desktop/dock launchers, offline/online Voice AI, Native `MCP` server host, Native **WhatsApp / FaceTime / iMessage / iCloud**, encrypted **OAuth 2.0** vault, and hardware thermal management.
+- **`iLearnOS 3.2` (Concise 4-World Kids Learning & Gaming Console):** Founded and designed by **Deanza McCullouch** (**Dea Vinci Co.** — *"That's another Good iDeaR™"*). Kid-safe, clutter-free **4-World interface** (`Home`, `Learn`, `Games`, `Create`) with **Gather The Crown 3D + Live Game Patcher**, **Zero-Picker Native Console Emulators** (`dolphin-emu` for GameCube/Wii + `retroarch` for GBA/SNES/NES/Genesis), **Xbox USB & Bluetooth Auto-Pair Fix**, **Full Physical Keyboard Controls on Parent Menu**, **5-Minute Zero-Touch Auto-OTA**, **9 languages including Hebrew (`עברית`) RTL**, **Wi-Fi TV Casting**, **YouTube Kids & Kodi**, and **WhatsApp / FaceTime / iMessage / iCloud Hub**.
+- **`iMacOS 3.2` (Universal Voice AI, Cast, Comms & MCP Desktop):** Clean lightweight Openbox desktop with `tint2` glass dock, OS-wide Xbox/gamepad control, fixed BlueZ BLE + USB `xpad` controller stack, Wi-Fi TV Casting, **YouTube Kids & Kodi**, offline/online Voice AI, Native `MCP` server host, Native **WhatsApp / FaceTime / iMessage / iCloud**, encrypted **OAuth 2.0** vault, and hardware thermal management.
 
 ---
 
-## What's New in `v3.1.0` (Wireless OTA & Universal ISOs)
+## What's New in `v3.2.0` (Wireless OTA & Universal ISOs)
 
-1. **Bulletproof Bluetooth & USB Controller Pairing / Detection (`imac-bluez-agent.service`):**
-   - Direct BlueZ 5 D-Bus `org.bluez.Agent1` pairing daemon (`127.0.0.1:5057`) with automatic SSP passkey confirmation, multi-adapter support (`hci0`/`hci1`), Classic + BLE classification, live `1.5s` UI scan, `Auto-Pair` toggle, `🗑️ Forget` stale bond recovery, kernel `hid_microsoft` + `ff_memless` modules, evdev `/dev/input/event*` gamepad fallback, and strict filtering of `applesmc` and virtual pointer self-nodes (`1209:2500`).
-2. **Wi-Fi Monitor / Smart TV Discovery & Active Screen Casting:**
-   - Automatic LAN scan across SSDP/UPnP DLNA TVs (`239.255.255.250:1900`), Chromecast & AirPlay (`avahi-browse` / UDP mDNS), CustomOS receivers, and `xrandr` HDMI/DisplayPort monitors, plus 1-click **Cast Now** pushing `/api/cast/live.ts` (MPEG-TS) or `/api/cast/live.mjpeg` directly from X11.
-3. **Glitch-Free Kodi & Built-In Persistent YouTube Kids + Universal Controller Control:**
-   - **`launch-kodi.sh`:** Seeds `advancedsettings.xml` (`<splash>false</splash>`, `<algorithmdirtyregions>3</algorithmdirtyregions>`, `<vsync>2</vsync>`) and `guisettings.xml` (`input.enablejoystick = false`), applies `LIBGL_DRI3_DISABLE=1` when `nomodeset`/no DRI render node is present, masks app switching with `feh` splash curtain, and maps D-Pad/`A`/`B`/`X`/`Y`/`LB`/`RB` to native 10-foot Kodi keys (`media10ft`).
-   - **`launch-youtube-kids.sh`:** Stores parent sign-in session persistently in `~/.config/customos-youtubekids` (`--password-store=basic`) with `customos-comms-ext`, saved parent email hint in the **5-Tab Comms & Media Hub**, and `pointer_hybrid` gamepad navigation across YouTube Kids, WhatsApp, FaceTime, iMessage, iCloud, and Desktop (`Select+Start` or Guide cleanly returns to `iLearn`).
-4. **Interactive Camera Games & Voice Arcade + Speech Learning Controls:**
-   - **Camera Play (`CameraPlay.jsx`):** Local mirrored webcam motion tracking (plus Demo/Controller/Touch fallback) across **Bubble Pop**, **Catch Treats**, and **Freeze Dance**.
-   - **Voice Arcade (`VoiceGames.jsx`):** Live mic **Voice Rocket**, **Magic Word**, and **Parrot Echo** (Normal / Chipmunk / Giant speed playback), plus `🎤 Say It!` speech practice inside **Language Academy**, **Sight Words**, and **Easy Math**.
-5. **Controller-Activated Parent Menu & Numbers-Only On-Screen Keypad (OSK):**
-   - Hold **`LB + RB + Start`** (`0.35s–0.45s`) on any connected USB/Bluetooth controller (or press **`Ctrl + Alt + Shift + P`** or open **Settings -> Parent Menu**) from **any** screen or app (`iLearn`, Kodi, YouTube Kids, WhatsApp) to open the **Parent Menu Lock** (default numeric keycode **`1234`**, `0–9` digits only via the on-screen keypad, D-Pad + `A`, `X` = Backspace, `Y` = Unlock, `B` = Close).
-   - Once unlocked, trigger **Check OTA Update**, **Apply OTA Update**, **Change Numeric Keycode**, **Bluetooth / Wi-Fi TV Cast**, **Wi-Fi Manager**, **Audio**, **YouTube Kids**, **Kodi**, **AI/MCP Hub**, or **Terminal** without needing a physical keyboard.
+1. **Xbox USB & Bluetooth Controller Reliability Fix (`imac-usb-gip.py` & `imac-bluez-agent.py`):**
+   - **Wired Xbox USB (`imac-usb-gip.py`):** Yields `4.5s` to Debian 13 kernel `xpad` and binds `/sys/bus/usb/drivers/xpad/new_id` before falling back to user-space GIP, adds Series X|S `0x40` chunked GIP ACK decoding, and recognizes Xbox Wireless Adapter PIDs.
+   - **Bluetooth LE & Classic (`imac-bluez-agent.py` & `ilearn-cast-bridge.js`):** Keeps BlueZ LE scanning alive during `Pair()`, registers `NoInputNoOutput` agent capability for BLE Xbox controllers, falls back to HOGP UUID `00001812`, enables the **hands-free controller auto-pair & wake watchdog by default**, maps BLE `KEY_BACK`/`KEY_HOMEPAGE` buttons, and exposes `POST /api/bluetooth/autopair-now`.
+2. **Full Physical Keyboard Controls on Parent Control Menu + Zero-Touch 5-Minute Auto-OTA:**
+   - Press `0–9` (top row or Numpad) to enter PIN `1234`, `Backspace`/`Delete` to edit, `Enter` to unlock, `Arrow Keys` / `Tab` to move focus, `Escape` to close, and single-key shortcuts once unlocked (`[C]` Check OTA, `[U]` Patch OTA, `[B]` Auto-Pair Xbox/BT, `[W]` Wi-Fi, `[T]` Terminal, `[R]` Reboot, `[P]` Power Off) in both `ParentMenuModal` and standalone `/parent-console`.
+   - Background `ilearn-update.timer` and `imacos-ota.timer` now poll every **`5min`** (`OnBootSec=10s`), plus iLearn silently calls `POST /api/ota/background-check` 18s after boot so deployed machines auto-download and apply updates without clicking OTA Apply.
+3. **Gather The Crown 3D + Consolidated Lore/Design Notes + Live Game Patcher:**
+   - Bundled 100% offline inside **Games & Worlds** (`/games/gather-the-crown/`, built from Three.js `0.186.1` with zero CDN dependencies, clean DRI/SwiftShader Chromium WebGL flags, and native Xbox/SSE/keyboard controller bridge) plus an independent **Live Game Patcher** (`gtc-patch` CLI, `/api/games/gtc/*`, and GitHub `games/gather-the-crown/manifest.json`) so future Gather The Crown builds can be pushed in seconds without touching OS images.
+4. **Seamless Zero-Picker Native Console Emulators (Dolphin + RetroArch):**
+   - Select any game card and play immediately—`launch-emulator-game.sh` automatically routes `.rvz`/`.gcm`/`.iso`/`.wbfs` directly to **`dolphin-emu -b -e`** and `.gba`/`.nes`/`.sfc`/`.n64`/`.md` directly to **`retroarch -f -L`** with auto-configured Xbox/gamepad bindings and `Select + Start` clean exit back to iLearn. Includes 1-click USB ROM import, Samba `[ROMs]` drop share (`\\<host>\ROMs`), and an **Animal Crossing (GameCube)** setup card + Drive/AgorOS handoff note.
+5. **Concise 4-World Kid-Friendly UI Redesign:**
+   - Replaces 15+ dense Home tiles and the 16-tab bottom dock with **4 clear Bottom Worlds** (`Home`, `Learn`, `Games`, `Create`), **3 Top Header Pills** (`Stars`, `Language`, `☰ Console Menu`), a concise Home featuring **4 World Cards + 1 Gather The Crown 3D spotlight**, and clean zero-scroll sub-hubs (`LearnHub`, `GamesHub`, `CreateHub`, `ConsoleMenuModal`).
 
 ---
 
@@ -29,19 +28,17 @@ Built on official **Debian 13.8.0 ("Trixie") `amd64`** with Universal **Legacy M
 
 | ISO Image | Use Case |
 | :--- | :--- |
-| **`iLearnOS-3.1-Universal-x86_64.iso`** | Dedicated Kid-Safe Learning OS (`16 GB+` SSD/eMMC/NVMe/HDD, `2 GB+` RAM, Micro-PCs, Laptops, Desktops, 2010 iMacs) |
-| **`iMacOS-3.1-Universal-x86_64.iso`** | Lightweight Full Desktop with Voice AI, Wi-Fi Cast, YouTube Kids, Kodi, Comms & Native MCP Hub |
-| **`CustomOS-Dual-Installer-3.1-Universal-x86_64.iso`** | Dual-OS Installer USB letting you install either `iLearnOS 3.1` or `iMacOS 3.1` |
-
-- Default boot options use **Universal Native KMS** (`Main Language Picker` -> `Wi-Fi Picker` -> `Auto Disk`).
-- Dedicated **2010 Apple iMac / Safe Graphics Mode** entries remain right on the boot menu for Apple EFI GOP `simpledrm` displays.
+| **`iLearnOS-3.2-Universal-x86_64.iso`** | Dedicated Kid-Safe 4-World Console (`16 GB+` disk, `2 GB+` RAM, Micro-PCs, Laptops, Desktops, 2010 iMacs) |
+| **`iMacOS-3.2-Universal-x86_64.iso`** | Lightweight Full Desktop with Voice AI, Xbox USB/BT, Wi-Fi Cast, YouTube Kids, Kodi, Emulators & MCP Hub |
+| **`CustomOS-Dual-Installer-3.2-Universal-x86_64.iso`** | Dual-OS Installer USB letting you install either `iLearnOS 3.2` or `iMacOS 3.2` |
 
 ---
 
 ## Automatic Wireless Over-The-Air (OTA) Upgrades
 
-- Any machine on `v2.4.0`–`v3.0.0` updates automatically to **`v3.1.0`** on boot or Wi-Fi connection (using strict semver upgrade comparison so newer versions never downgrade), or run manually:
-  - Gamepad Combo: Hold **`LB + RB + Start`** -> Numbers-Only OSK **`1234`** -> **`Check Updates` / `Apply Update`**
-  - Kiosk Shortcut: **`Ctrl + Alt + Shift + P`** -> Numbers-Only OSK **`1234`** -> **`Apply Update`**
-  - Terminal (`iLearnOS`): `sudo ilearn-update apply --yes`
-  - Terminal (`iMacOS`): `sudo imac-update --apply`
+- Machines on `v2.4.0`–`v3.1.0` automatically pull **`v3.2.0`** every **`5 minutes`** / on boot, or apply manually:
+  - **Keyboard (`v3.2+`):** `Ctrl + Alt + Shift + P` -> type `1234` + `Enter` -> press `U`
+  - **Gamepad:** Hold **`LB + RB + Start`** -> `1234` -> **`Apply Update`**
+  - **Terminal (`iLearnOS`):** `sudo ilearn-update apply --yes`
+  - **Terminal (`iMacOS`):** `sudo imac-update --apply`
+  - **Live Patch Gather The Crown Only:** `sudo gtc-patch apply --yes` (or click **Live Patch** inside Games & Worlds)
