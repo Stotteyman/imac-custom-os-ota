@@ -1,0 +1,5 @@
+fc8a68c2eba6b714f4f06eebd40245a08376312c8a86605a395be532209b3a02  ilearn-configs-3.0.0.tar.gz
+ec4fecd19baee4d2a94cee5e36c53baac5f7892ced193559fc924a73d77069c3  ilearn-dist-3.0.0.tar.gz
+1cc45c05628bf4c48c3ceae1402e44fd2daa99585125ce3c788ad116e1a9745a  ilearn-update
+02d108728e1a80af071b93569980e9732b9a68a2fec991a8aff9f10f31133a9c  imac-ai-hub-core-v3.0.0.tar.gz
+e7f9b7f3e99fed1351b7db8afef26c3e2fc73e1b29286f84c9ce167eae165333  imac-update

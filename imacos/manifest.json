@@ -3,8 +3,8 @@
   "os_name": "iMacOS",
   "edition": "general-use",
   "channel": "stable",
-  "version": "2.6.0",
-  "release_date": "2026-12-21",
+  "version": "3.0.0",
+  "release_date": "2026-12-22",
   "target_hardware": "all",
   "compatible_models": [
     "Intel N95 / N100 / N150 / Celeron J4125 Micro-PCs",
@@ -14,13 +14,13 @@
   ],
   "min_base_version": "1.0.0",
   "rollback_safe": true,
-  "changelog": "v2.6.0 Global Multi-Language (9 Languages incl. Hebrew RTL), Native WhatsApp Calling, Zero-Text Branded Boot & Universal Micro-PC Release: (1) Eliminates blank black screens and kernel console text from GRUB through Plymouth, fb0, LightDM Xsetup & Openbox curtain; (2) Native WhatsApp Web voice/video calling with Chromium managed webcam/mic policy, 1-click 1.4x QR zoom, 1-click 8-digit phone-code pairing & persistent profile; (3) Full 9-language UI & Voice AI (en, es, fr, pt, de, zh, ar RTL, hi, he Hebrew RTL) synchronized with OS Main Language; (4) Universal x86_64 Micro-PC support with zram0 swap, pre-SSE4.2 CPU safety guard, and DMI-conditional KMS.",
+  "changelog": "v3.0.0 Studio Flagship Release: (1) Bulletproof controller support filtering Apple applesmc accelerometers/non-gamepads, fixing USB GIP EOVERFLOW drops, eliminating double-clicks, and adding Select+Start/Guide navigation across external apps; (2) Studio Neural TTS voices across ALL 9 languages including Hebrew RTL (no robotic espeak-ng online); (3) Native CustomOS desktop & WhatsApp Linked Devices identity (Desktop / iMacOS) + unified WhatsApp, Apple FaceTime, iMessage (OpenBubbles/BlueBubbles), and iCloud Suite apps + sleek tint2 desktop dock; (4) Studio Glass & Tactile 3D UI overhaul for Voice Buddy & AI Hub; (5) Deep boot customization spanning Graphical GRUB theme, early-initramfs splash & VT-silence hooks, pulsing-halo multi-sprite Plymouth v3.0, shutdown branding & warm boot chime.",
   "publisher": "AgorOS Official OTA Feed — Dea Vinci Co.",
   "artifacts": [
     {
       "id": "imac-update-bin",
-      "description": "Upgrade imac-update OTA client (cache-busted + flock safe)",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.6.0/imac-update",
+      "description": "Upgrade imac-update OTA client (cache-busted + semver guard)",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.0.0/imac-update",
       "sha256": "e7f9b7f3e99fed1351b7db8afef26c3e2fc73e1b29286f84c9ce167eae165333",
       "size_bytes": 9134,
       "install_target": "/usr/local/bin/imac-update",
@@ -28,10 +28,10 @@
     },
     {
       "id": "imac-ai-hub-core",
-      "description": "v2.6.0 Zero-Text Branded Boot, WhatsApp Companion, 9-Language Voice AI, zram0 & Universal PC Tuner",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v2.6.0/imac-ai-hub-core-v2.6.0.tar.gz",
-      "sha256": "4fbfbdc03cd32cc3cc8852539974bf87f42dcfdfd5be71268a77de022075d9b8",
-      "size_bytes": 126796242,
+      "description": "v3.0.0 Studio AI Hub, 9 Neural Voices, Native WhatsApp/FaceTime/iMessage/iCloud, Deep Boot & Controllers",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.0.0/imac-ai-hub-core-v3.0.0.tar.gz",
+      "sha256": "02d108728e1a80af071b93569980e9732b9a68a2fec991a8aff9f10f31133a9c",
+      "size_bytes": 126845450,
       "install_target": "/opt/imac-ai-hub",
       "post_install_cmd": "bash /opt/imac-ai-hub/install-ota-hook.sh --edition imacos"
     }
