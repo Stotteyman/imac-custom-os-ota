@@ -1,11 +1,10 @@
 {
-  "schema_version": 1,
-  "game_id": "gather-the-crown",
-  "title": "Gather The Crown",
-  "version": "1.1.0",
-  "released_at": "2026-12-22T15:00:00-05:00",
-  "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/gtc-v1.1.0/gather-the-crown-v1.1.0.tar.gz",
-  "sha256": "eee52e8c0d7f7b5b8541ba58f7137fe8fd4e940ab086864e06b393a800ef73fb",
-  "size": 13224437,
-  "notes": "Gather The Crown v1.1.0 Full Control Port: applesmc isolation, full Xbox W3C + raw Linux xpad Action-RPG & overlay bindings, cross-iframe gtc-key-forward relay, and offline window.pillowfort.gamepad Touch HUD."
+  "game": "gather-the-crown",
+  "title": "Gather The Crown: Creats & Foes",
+  "version": "1.2.0",
+  "release_date": "2026-12-22",
+  "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/gtc-v1.2.0/gtc-patch-1.2.0.tar.gz",
+  "sha256": "c3d4547e75da7d3f47f506ba624fa1abff5618e0989915958a2168930ff129c5",
+  "size_bytes": 13232622,
+  "notes": "v1.2.0 100+ FPS & Controller Optimization: automatic SwiftShader/low-GPU detection, alpha/stencil-free swapchain, per-vertex sky shader, static matrix freeze, 110-165 FPS adaptive scaler, zero-DOM-churn gamepad bridge, and Options -> Display Graphics Quality preset."
 }

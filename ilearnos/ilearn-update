@@ -56,7 +56,40 @@ fetch_manifest() {
     [[ "$target_url" == *"?"* ]] && sep="&"
     local bust_url="${target_url}${sep}cb=$(date +%s)"
     log "Fetching manifest: $target_url"
-    curl -fsSL --retry 3 --max-time 30 -H "Cache-Control: no-cache, no-store" -H "Pragma: no-cache" "$bust_url" -o "$out"
+
+    local out_raw="$TMP_DIR/manifest_raw.json"
+    local out_api="$TMP_DIR/manifest_api.json"
+    local have_raw=0 have_api=0
+
+    if curl -fsSL --retry 3 --max-time 30 -H "Cache-Control: no-cache, no-store" -H "Pragma: no-cache" "$bust_url" -o "$out_raw" 2>/dev/null && jq empty "$out_raw" >/dev/null 2>&1; then
+      have_raw=1
+    fi
+
+    if [[ "$target_url" == *"raw.githubusercontent.com/Stotteyman/imac-custom-os-ota/"* ]]; then
+      local api_url="https://api.github.com/repos/Stotteyman/imac-custom-os-ota/contents/ilearnos/manifest.json?ref=main"
+      if curl -fsSL --retry 2 --max-time 20 -H "Accept: application/vnd.github.raw" -H "User-Agent: iLearnOS-Updater/3.5" -H "Cache-Control: no-cache, no-store" "$api_url" -o "$out_api" 2>/dev/null && jq empty "$out_api" >/dev/null 2>&1; then
+        have_api=1
+      fi
+    fi
+
+    if [[ "$have_raw" -eq 1 && "$have_api" -eq 1 ]]; then
+      local v_raw v_api
+      v_raw="$(jq -r '.components.ilearn_app.version // "0.0.0"' "$out_raw")"
+      v_api="$(jq -r '.components.ilearn_app.version // "0.0.0"' "$out_api")"
+      if version_gt "$v_api" "$v_raw"; then
+        log "Using fresher GitHub API manifest (v${v_api} vs CDN v${v_raw})."
+        cp -f "$out_api" "$out"
+      else
+        cp -f "$out_raw" "$out"
+      fi
+    elif [[ "$have_api" -eq 1 ]]; then
+      cp -f "$out_api" "$out"
+    elif [[ "$have_raw" -eq 1 ]]; then
+      cp -f "$out_raw" "$out"
+    else
+      log "ERROR: Failed to fetch valid JSON manifest from OTA feed."
+      exit 1
+    fi
   fi
   jq empty "$out" >/dev/null 2>&1 || { log "ERROR: Manifest is not valid JSON."; exit 1; }
   echo "$out"
@@ -158,7 +191,7 @@ refresh_live_kiosk_if_needed() {
     pkill -f "[i]learn-cast-bridge.js" 2>/dev/null || true
   fi
   if [[ -S /tmp/.X11-unix/X0 ]] && id kids >/dev/null 2>&1; then
-    pkill -f "chromium.*kiosk" 2>/dev/null || true
+    pkill -f "user-data-dir=/home/kids/.config/chromium-kids" 2>/dev/null || true
     sleep 1
     su - kids -c "DISPLAY=:0 nohup /opt/ilearn-console/launch-ilearn.sh >/dev/null 2>&1 &" || true
   fi
@@ -235,7 +268,7 @@ apply_configs() {
   if [[ -d "$stage/console" ]]; then
     mkdir -p "$CONSOLE_DIR"
     cp -a "$stage/console/." "$CONSOLE_DIR/"
-    chmod +x "$CONSOLE_DIR"/*.sh "$CONSOLE_DIR"/*.js "$CONSOLE_DIR"/customos-*/*.js 2>/dev/null || true
+    chmod +x "$CONSOLE_DIR"/*.sh "$CONSOLE_DIR"/*.py "$CONSOLE_DIR"/*.js "$CONSOLE_DIR"/customos-*/*.js 2>/dev/null || true
     rm -f /run/ilearn-parent-browser-allowed 2>/dev/null || true
     pkill -TERM -f "nm-applet" 2>/dev/null || true
     pkill -TERM -f "chromium-parent-browser" 2>/dev/null || true

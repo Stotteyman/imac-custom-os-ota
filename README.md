@@ -1,22 +1,23 @@
-# Custom OS Suite v3.4.0 — `iLearnOS` (Dea Vinci Co. Kids Learning OS) & `iMacOS` (Universal AI, Cast, Comms & MCP Desktop)
+# Custom OS Suite v3.5.0 — `iLearnOS` (Dea Vinci Co. Kids Learning OS) & `iMacOS` (Universal AI, Cast, Comms & MCP Desktop)
 
 Built on official **Debian 13.8.0 ("Trixie") `amd64`** with Universal **Legacy MBR BIOS + 64-bit/32-bit UEFI + Apple-EFI Hybrid Boot** for **present-day Micro-PCs** (Intel N95/N100/N150, Celeron, AMD Ryzen/Athlon), **affordable / donated worldwide computers** (`2 GB+ RAM`, `16 GB+` storage, pre-SSE4.2 Core 2 Duo / Pentium / Atom), and **Mid-2010 Apple iMacs** (`iMac11,2` / `iMac11,3`).
 
-- **`iLearnOS 3.4` (Dea Vinci Co. Kid-Safe Browser Gate + Real Bluetooth & USB Controller Fix + 20-Game Arcade):** Founded and designed by **Deanza McCullouch** (**Dea Vinci Co.** — *"That's another Good iDeaR™"*). Includes full `:5000 <-> :5055` streaming reverse-proxy & non-blocking hardware status, serialized BlueZ 5 D-Bus discovery with unnamed/pending-EIR device support, physical USB Xbox GIP & DirectInput controller permissions, strict OS-level DuckDuckGo / arbitrary browser popup blocking with PIN-gated **`🌐 Parent Browser [G]`** inside the Parent Menu, 20 Original Learning & Fun Games, Gather The Crown `v1.1.0`, and Verified Dolphin/RetroArch Emulators.
-- **`iMacOS 3.4` (Universal Voice AI, Cast, Comms & MCP Desktop):** Clean lightweight Openbox desktop with `tint2` glass dock, OS-wide Xbox/gamepad control, fixed BlueZ BLE + USB `xpad`/GIP controller stack, Wi-Fi TV Casting, **YouTube Kids & Kodi**, offline/online Voice AI, Native `MCP` server host, Native **WhatsApp / FaceTime / iMessage / iCloud**, encrypted **OAuth 2.0** vault, and hardware thermal management.
+- **`iLearnOS 3.5` (Dea Vinci Co. Win+K Miracast + Active-LE Xbox BT + Auto-Power USB + `100+ FPS` Engine + QR PiP Calls):** Founded and designed by **Deanza McCullouch** (**Dea Vinci Co.** — *"That's another Good iDeaR™"*). Delivers **Windows `Win + K` equivalent Miracast Wi-Fi Direct / MS-MICE LAN casting** (`imac-miracast.py` `:5059`), **Active BLE-first BlueZ 5 controller discovery & pairing** (`imac-bluez-agent.py` `:5057`), **automatic USB 5V VBUS power-on & Xbox GIP wake on plug-in** (`imac-usb-gip.py` `:5058`, `99-ilearnos-peripherals.rules`, Guide LED Solid White + rumble pulse), **`100+ FPS`** performance across the `125 Hz` controller cursor, 20-game Arcade, CameraPlay, and **`Gather The Crown v1.2.0`** (even on `2560x1440` CPU SwiftShader), plus **persistent QR setup for FaceTime & YouTube Kids** and **pinned always-on-top background calls/videos**.
+- **`iMacOS 3.5` (Universal Voice AI, Cast, Comms & MCP Desktop):** Clean lightweight Openbox desktop with `tint2` glass dock, `Super+K` / `Win+K` wireless display switcher, `125 Hz` OS-wide Xbox/gamepad control, fixed BlueZ BLE + automatic-power USB GIP/X360/HID controller stack, Wi-Fi TV & Miracast Casting, **YouTube Kids & Kodi**, offline/online Voice AI, Native `MCP` server host, Native **WhatsApp / FaceTime / iMessage / iCloud**, encrypted **OAuth 2.0** vault, and hardware thermal management.
 
 ---
 
-## What's New in `v3.4.0` (Wireless OTA Update)
+## What's New in `v3.5.0` (Wireless OTA Update)
 
-1. **Reliable Bluetooth Scanning, Discovery & Pairing:**
-   - Eliminates `:5000` <-> `:5055` bridge-discovery poisoning by adding a full streaming `/api/*` + SSE reverse-proxy to `serve-local.js`, `< 15 ms` background-cached `/api/status` responses on `:5055`, strict hardware-bridge identity verification in `peripherals.js`, and 1-second live polling inside `DevicesAndCastModal`.
-   - Serializes D-Bus access in `imac-bluez-agent.py`, removes per-scan `modprobe` / `hid2hci` stalls, restarts stuck discovery cleanly on Scan clicks, and stops hiding unpaired devices whose EIR name is still resolving.
-2. **Plug-and-Play Physical USB Controller Detection & Permissions:**
-   - Fixes the `xpad/new_id` GIP trap (`imac-usb-gip.py` no longer binds `ff:47:d0` Xbox One/Series controllers to legacy `xpad`), sets `0666` + `uaccess` permissions across `/dev/input/js*`, `/dev/input/event*`, and `/dev/hidraw*`, and supports DirectInput `BTN_JOYSTICK` (`0x120..0x12b`) USB HID pads.
-3. **Kid-Safe DuckDuckGo Popup Lockdown + PIN-Gated Parent Browser:**
-   - Blocks Chromium default DuckDuckGo popups, `KEY_HOMEPAGE` (`XF86HomePage`), `XF86Search`/`XF86WWW`, `Ctrl+T`/`Ctrl+N`/`F1`, tray popups (`nm-applet`/`udiskie`), and external `xdg-open` / `x-www-browser` / unapproved `chromium` launches via managed policies, Openbox bindings, MV3 tab confinement, and `/usr/local/bin/` guards.
-   - Adds **`🌐 Parent Browser [G]`** inside the PIN-protected Parent Control Menu (`PIN 1234`), automatically re-locking Kids Mode as soon as the browser exits.
+1. **`100+ FPS` Optimization & `Gather The Crown v1.2.0` (`gtc-v1.2.0`):**
+   - Unlocks Chromium's 60 Hz compositor/swap limit (`--disable-frame-rate-limit --disable-gpu-vsync` in `launch-ilearn.sh`), upgrades `imac-gamepad-mouse.py` & SSE bridge polling to `125 Hz` (`8 ms`), uses `4.2 ms` beat-free active pacing in 2D canvas arcade (`DinoDash`) & `CameraPlay`, and eliminates React DOM churn (`overlay-only` FPS throttling).
+   - Overhauls `Gather The Crown v1.2.0` with automatic software-GL (`SwiftShader`) detection, `MeshLambertMaterial` conversion, adaptive internal scaling down to `0.14`, rigid static prop merging (`mergeStaticWorldProps`), low-poly foliage/spider/world cell geometry + `48x48` spatial culling, keeping full `camera.far = 400`, animations, and colliders at `100+ FPS`.
+2. **Automatic USB Controller 5V Power-On & Forceful Connect (`imac-usb-gip.py` `:5058`, `99-ilearnos-peripherals.rules`):**
+   - Keeps USB controller ports awake (`power/control=on`, `autosuspend=-1`, USB hub wakeup enabled) on plug-in, unbinds `xpad` from physical Xbox One/Series GIP (`ff:47:d0` `inum == 0`), drives GIP `0x04` metadata + `0x03` power + `0x05` Power-On + `0x0A` Solid White Guide LED + wake rumble, wakes USB X360/DirectInput HID pads, triggers `:5058/hotplug` -> `:5055/api/usb/hotplug-notify`, and surfaces the live toast `🎮 USB Controller Powered On & Connected`.
+3. **Native Windows `Win + K` Miracast + Active BLE-First Bluetooth Xbox Discovery:**
+   - Adds native Wi-Fi Direct / MS-MICE Miracast casting (`imac-miracast.py` `:5059`), Chromecast WebM streaming, and global `Super+K` / `Win+K` shortcut alongside `btmgmt` LE/SC/SSP bring-up, `le+bredr` scanning, Xbox BLE/HID mapping, and `0` DOCTYPE JSON-only `/api/*` error guarantees.
+4. **Persistent QR FaceTime / YouTube Kids Setup & Pinned Always-On-Top Calls/Videos:**
+   - Lets children keep playing learning modules or games while voice/video calls or movies stay running in the background or pinned in a live `customos-window-pip.py` floating PiP overlay, with QR-code setup links for persistent FaceTime and YouTube Kids sign-in.
 
 ---
 
@@ -32,7 +33,7 @@ Built on official **Debian 13.8.0 ("Trixie") `amd64`** with Universal **Legacy M
 
 ## Automatic Wireless Over-The-Air (OTA) Upgrades
 
-- Machines on `v2.4.0`–`v3.3.0` automatically pull **`v3.4.0`** every **`5 minutes`** / on boot, or apply manually:
+- Machines on `v2.4.0`–`v3.4.0` automatically pull **`v3.5.0`** every **`5 minutes`** / on boot, or apply manually:
   - **Keyboard (`v3.2+`):** `Ctrl + Alt + Shift + P` -> type `1234` + `Enter` -> press `U`
   - **Gamepad:** Hold **`LB + RB + Start`** -> `1234` -> **`Apply Update`**
   - **Terminal (`iLearnOS`):** `sudo ilearn-update apply --yes`
