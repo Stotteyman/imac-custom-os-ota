@@ -3,7 +3,7 @@
   "os_name": "iMacOS",
   "edition": "general-use",
   "channel": "stable",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "release_date": "2026-12-22",
   "target_hardware": "all",
   "compatible_models": [
@@ -14,13 +14,13 @@
   ],
   "min_base_version": "1.0.0",
   "rollback_safe": true,
-  "changelog": "v3.0.0 Studio Flagship Release: (1) Bulletproof controller support filtering Apple applesmc accelerometers/non-gamepads, fixing USB GIP EOVERFLOW drops, eliminating double-clicks, and adding Select+Start/Guide navigation across external apps; (2) Studio Neural TTS voices across ALL 9 languages including Hebrew RTL (no robotic espeak-ng online); (3) Native CustomOS desktop & WhatsApp Linked Devices identity (Desktop / iMacOS) + unified WhatsApp, Apple FaceTime, iMessage (OpenBubbles/BlueBubbles), and iCloud Suite apps + sleek tint2 desktop dock; (4) Studio Glass & Tactile 3D UI overhaul for Voice Buddy & AI Hub; (5) Deep boot customization spanning Graphical GRUB theme, early-initramfs splash & VT-silence hooks, pulsing-halo multi-sprite Plymouth v3.0, shutdown branding & warm boot chime.",
+  "changelog": "v3.1.0 Interactive, Casting & Controller Update: (1) Direct BlueZ 5 D-Bus pairing daemon (imac-bluez-agent) with non-interactive SSP confirm, multi-adapter support, auto-pair, Forget repair, hid_microsoft/ff_memless modules, and evdev BT HID gamepad fallback; (2) Nearby Wi-Fi Smart TV/Monitor discovery (SSDP/DLNA, Chromecast CastV2, AirPlay, mDNS, xrandr) + 1-click active screen cast stream (/api/cast/live.mjpeg & .ts); (3) Glitch-free Kodi launcher (advancedsettings dirty-regions + DRI3 guard + feh splash curtain) and persistent saved YouTube Kids sign-in profile with extension navigation; (4) Per-app hardware controller profiles across Kodi (10-foot keys), YouTube Kids/WhatsApp/FaceTime/iCloud/Desktop (pointer_hybrid), and iLearn.",
   "publisher": "AgorOS Official OTA Feed — Dea Vinci Co.",
   "artifacts": [
     {
       "id": "imac-update-bin",
       "description": "Upgrade imac-update OTA client (cache-busted + semver guard)",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.0.0/imac-update",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.1.0/imac-update",
       "sha256": "e7f9b7f3e99fed1351b7db8afef26c3e2fc73e1b29286f84c9ce167eae165333",
       "size_bytes": 9134,
       "install_target": "/usr/local/bin/imac-update",
@@ -28,10 +28,10 @@
     },
     {
       "id": "imac-ai-hub-core",
-      "description": "v3.0.0 Studio AI Hub, 9 Neural Voices, Native WhatsApp/FaceTime/iMessage/iCloud, Deep Boot & Controllers",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.0.0/imac-ai-hub-core-v3.0.0.tar.gz",
-      "sha256": "02d108728e1a80af071b93569980e9732b9a68a2fec991a8aff9f10f31133a9c",
-      "size_bytes": 126845450,
+      "description": "v3.1.0 Direct BlueZ Agent, Wi-Fi TV Cast, Glitch-Free Kodi, Persistent YT Kids & Per-App Gamepad Control",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.1.0/imac-ai-hub-core-v3.1.0.tar.gz",
+      "sha256": "721c40faab3f7f539937f59c3effeb4df22dfe08e41ee0821bf04817dfd61ebb",
+      "size_bytes": 126891196,
       "install_target": "/opt/imac-ai-hub",
       "post_install_cmd": "bash /opt/imac-ai-hub/install-ota-hook.sh --edition imacos"
     }
