@@ -1,10 +1,11 @@
 {
   "game": "gather-the-crown",
   "title": "Gather The Crown: Creats & Foes",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "release_date": "2026-12-22",
-  "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/gtc-v1.2.0/gtc-patch-1.2.0.tar.gz",
-  "sha256": "c3d4547e75da7d3f47f506ba624fa1abff5618e0989915958a2168930ff129c5",
-  "size_bytes": 13232622,
-  "notes": "v1.2.0 100+ FPS & Controller Optimization: automatic SwiftShader/low-GPU detection, alpha/stencil-free swapchain, per-vertex sky shader, static matrix freeze, 110-165 FPS adaptive scaler, zero-DOM-churn gamepad bridge, and Options -> Display Graphics Quality preset."
+  "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/gtc-v2.0.0/gtc-patch-2.0.0.tar.gz",
+  "sha256": "0c5eea1809110a054d4d86320e528f322da066fd16ff4014039d1bb27974da8c",
+  "size_bytes": 13789702,
+  "cloud_host": "https://gtc.oginteractive.com",
+  "notes": "v2.0.0 Phase 4 35-Model GLB Upgrade (10 rigged 22-bone humanoids, 6 rigged Creats, 9 articulated bosses/foes/wildlife, 3 4-wheel vehicles, 3 modular 5-socket weapons, Sovereign Crown, 3 landmarks), Three.js 0.186.1 dynamic DPR + v3.5.0 gtc-perf-mode, Universal Controller/Keyboard Bridge v2.0.0 with parent __ilearnGetKernelPads + haptics, and bidirectional gtc-ilearn-award Star Sync."
 }

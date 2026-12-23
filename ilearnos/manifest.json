@@ -1,14 +1,14 @@
 {
   "schema_version": "2.0",
-  "os_release": "2026.12.22-v3.5.0",
+  "os_release": "2026.12.22-v3.5.1",
   "channel": "stable",
-  "released_at": "2026-12-22T20:15:00-05:00",
-  "notes": "v3.5.0 100+ FPS Experience Engine, Automatic USB Controller Power-On (:5058/hotplug + GIP 0x05/0x0A), Win+K Miracast Wireless Display, Active-LE Bluetooth Xbox Discovery, Zero-DOCTYPE Bridge & Gather The Crown v1.2.0 (Dea Vinci Co. — Founder: Deanza McCullouch).",
+  "released_at": "2026-12-23T00:18:40.174Z",
+  "notes": "v3.5.1 Non-Destructive Gather The Crown v2.0.0 Integration on top of iLearnOS v3.5.0 (preserves 100+ FPS Experience Engine, Automatic USB Controller Power-On :5058/hotplug, Win+K Miracast, Active-LE Bluetooth Xbox Discovery, Zero-DOCTYPE Bridge; adds 35 Phase 4 GLB models, Universal Controller/Keyboard Bridge v2.0.0, bidirectional gtc-ilearn-award Star Sync, and https://gtc.oginteractive.com Cloud Host bridge).",
   "components": {
     "ilearn_app": {
-      "version": "3.5.0",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.5.0/ilearn-dist-3.5.0.tar.gz",
-      "sha256": "39f94c9acbd7691d28eb792aecbe8992103d8acfdf1b8b60fa7f2a3c3e8b4996",
+      "version": "3.5.1",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.5.1/ilearn-dist-3.5.1.tar.gz",
+      "sha256": "ef93a5ad812a8d9bfe2a21ff938006cc9f88abbc000e9382a581e0e7b18ec530",
       "health_check_url": "http://127.0.0.1:5000/"
     },
     "console_configs": {
