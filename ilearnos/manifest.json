@@ -2,24 +2,24 @@
   "schema_version": "2.0",
   "os_release": "2026.12.22-v3.5.1",
   "channel": "stable",
-  "released_at": "2026-12-23T00:18:40.174Z",
-  "notes": "v3.5.1 Non-Destructive Gather The Crown v2.0.0 Integration on top of iLearnOS v3.5.0 (preserves 100+ FPS Experience Engine, Automatic USB Controller Power-On :5058/hotplug, Win+K Miracast, Active-LE Bluetooth Xbox Discovery, Zero-DOCTYPE Bridge; adds 35 Phase 4 GLB models, Universal Controller/Keyboard Bridge v2.0.0, bidirectional gtc-ilearn-award Star Sync, and https://gtc.oginteractive.com Cloud Host bridge).",
+  "released_at": "2026-12-22T23:55:00-05:00",
+  "notes": "v3.5.1 Anti-Skip Smoothness Overhaul & Built-In Hardware/Experience Diagnostics Suite + Gather The Crown v1.2.1 (Dea Vinci Co. — Founder: Deanza McCullouch).",
   "components": {
     "ilearn_app": {
       "version": "3.5.1",
       "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.5.1/ilearn-dist-3.5.1.tar.gz",
-      "sha256": "ef93a5ad812a8d9bfe2a21ff938006cc9f88abbc000e9382a581e0e7b18ec530",
+      "sha256": "3a70944a0a668a5b21be5f7a116533bc67dd224804673c00ebf9d1d17ab3d78f",
       "health_check_url": "http://127.0.0.1:5000/"
     },
     "console_configs": {
-      "version": "3.5.0",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.5.0/ilearn-configs-3.5.0.tar.gz",
-      "sha256": "24102dd522f842749ac2324e01930c8336963e8f08d61d909ac7f62a480a1d7d"
+      "version": "3.5.1",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.5.1/ilearn-configs-3.5.1.tar.gz",
+      "sha256": "95d5d866ebfff4d3f260ccd5d93603ada60a6469dd49f720752337d6f6b8e70c"
     },
     "ai_hub": {
-      "version": "3.5.0",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.5.0/imac-ai-hub-core-v3.5.0.tar.gz",
-      "sha256": "f231f89137c0e7abecad1235af337f21089b7d997e9fc73a8bca904450d1a264"
+      "version": "3.5.1",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.5.1/imac-ai-hub-core-v3.5.1.tar.gz",
+      "sha256": "7c8a0633be4b60656946d168ccaedb62e1b4baf5045a887692724ea3e4efb276"
     },
     "os_packages": {
       "apply_security_updates": false

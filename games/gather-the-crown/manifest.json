@@ -1,11 +1,10 @@
 {
   "game": "gather-the-crown",
   "title": "Gather The Crown: Creats & Foes",
-  "version": "2.0.0",
+  "version": "1.2.1",
   "release_date": "2026-12-22",
-  "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/gtc-v2.0.0/gtc-patch-2.0.0.tar.gz",
-  "sha256": "0c5eea1809110a054d4d86320e528f322da066fd16ff4014039d1bb27974da8c",
-  "size_bytes": 13789702,
-  "cloud_host": "https://gtc.oginteractive.com",
-  "notes": "v2.0.0 Phase 4 35-Model GLB Upgrade (10 rigged 22-bone humanoids, 6 rigged Creats, 9 articulated bosses/foes/wildlife, 3 4-wheel vehicles, 3 modular 5-socket weapons, Sovereign Crown, 3 landmarks), Three.js 0.186.1 dynamic DPR + v3.5.0 gtc-perf-mode, Universal Controller/Keyboard Bridge v2.0.0 with parent __ilearnGetKernelPads + haptics, and bidirectional gtc-ilearn-award Star Sync."
+  "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/gtc-v1.2.1/gtc-patch-1.2.1.tar.gz",
+  "sha256": "95bd7cf084f502a1680ff2433f1176f6ed83b18a463b3bd09c71473fcdf59007",
+  "size_bytes": 13233317,
+  "notes": "v1.2.1 Anti-Skip Frame Pacing & Telemetry Patch: EMA delta-time smoothing, 1500ms dynamic resolution cooldown, zero-allocation controller bridge with idle sleep, and 1% Low / p95 / max frame telemetry streamed to iLearnOS Diagnostics."
 }

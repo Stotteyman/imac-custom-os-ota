@@ -3,7 +3,7 @@
   "os_name": "iMacOS",
   "edition": "general-use",
   "channel": "stable",
-  "version": "3.5.0",
+  "version": "3.5.1",
   "release_date": "2026-12-22",
   "target_hardware": "all",
   "compatible_models": [
@@ -14,13 +14,13 @@
   ],
   "min_base_version": "1.0.0",
   "rollback_safe": true,
-  "changelog": "v3.5.0 100+ FPS Optimization, Automatic USB Controller Power-On, Win+K Miracast Casting, Native Active-LE Bluetooth Discovery & Zero-DOCTYPE Bridge: (1) Automatic USB port VBUS power enforcement + chunk-aware GIP 0x05 Power-On, 0x0A Solid White Guide LED, PS/Switch wake quirks, :5058/hotplug -> :5055 instant connect & toast prompt; (2) Unlocked 100-165 FPS Chromium frame pacing, 125 Hz SSE & X11 pointer polling, zero per-frame allocations, delta-time CameraPlay & Arcade loops, and Gather The Crown v1.2.0 100+ FPS engine; (3) Native Miracast Wi-Fi Direct + MS-MICE Wireless Display Source (Win+K); (4) Active BLE-first BlueZ D-Bus discovery; (5) Background/Pinned PiP Calls + persistent QR setup.",
+  "changelog": "v3.5.1 System-Wide Anti-Skip Smoothness Overhaul & Native Hardware Diagnostics: (1) Raised imac-thermal-guard powersave threshold from 58C -> 83C so iMac/desktop CPUs stay at full schedutil/ondemand speed; (2) Replaced 8/sec xprop forks in imac-gamepad-mouse with zero-fork libX11.so.6 ctypes lookup + adaptive 0.25s/0.008s select loop; (3) Eliminated 2s dmesg & 3.5s pactl/xrandr/PiP polling storms; (4) Added TCP_NODELAY + quantized SSE stick-noise filtering + ETag/304 asset caching + ShadowFB simpledrm; (5) Baked in /api/diagnostics/*, customos-diag CLI, Parent Menu [D] Diagnostics & [H] Live Perf HUD with 1-click USB/JSON export, and Gather The Crown v1.2.1.",
   "publisher": "AgorOS Official OTA Feed — Dea Vinci Co.",
   "artifacts": [
     {
       "id": "imac-update-bin",
       "description": "Upgrade imac-update OTA client (cache-free GitHub API fallback)",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.5.0/imac-update",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.5.1/imac-update",
       "sha256": "e6dc00d0c0da260bffba9b933df8c2ec354ec96eff8ed34f0a64c63d8c36c2c4",
       "size_bytes": 10387,
       "install_target": "/usr/local/bin/imac-update",
@@ -28,10 +28,10 @@
     },
     {
       "id": "imac-ai-hub-core",
-      "description": "v3.5.0 Native Bluetooth Agent, Forceful USB GIP/X360/HID Drivers, Zero-DOCTYPE Bridge & GTC v1.2.0",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.5.0/imac-ai-hub-core-v3.5.0.tar.gz",
-      "sha256": "f231f89137c0e7abecad1235af337f21089b7d997e9fc73a8bca904450d1a264",
-      "size_bytes": 126997778,
+      "description": "v3.5.1 Anti-Skip Smoothness Daemons, Zero-Fork X11 Gamepad Mouse, Native Diagnostics & GTC v1.2.1",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.5.1/imac-ai-hub-core-v3.5.1.tar.gz",
+      "sha256": "7c8a0633be4b60656946d168ccaedb62e1b4baf5045a887692724ea3e4efb276",
+      "size_bytes": 127023614,
       "install_target": "/opt/imac-ai-hub",
       "post_install_cmd": "bash /opt/imac-ai-hub/install-ota-hook.sh --edition imacos"
     }
