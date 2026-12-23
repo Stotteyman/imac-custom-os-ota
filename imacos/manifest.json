@@ -3,8 +3,8 @@
   "os_name": "iMacOS",
   "edition": "general-use",
   "channel": "stable",
-  "version": "3.5.1",
-  "release_date": "2026-12-22",
+  "version": "3.6.0",
+  "release_date": "2026-12-23",
   "target_hardware": "all",
   "compatible_models": [
     "Intel N95 / N100 / N150 / Celeron J4125 Micro-PCs",
@@ -14,13 +14,13 @@
   ],
   "min_base_version": "1.0.0",
   "rollback_safe": true,
-  "changelog": "v3.5.1 System-Wide Anti-Skip Smoothness Overhaul & Native Hardware Diagnostics: (1) Raised imac-thermal-guard powersave threshold from 58C -> 83C so iMac/desktop CPUs stay at full schedutil/ondemand speed; (2) Replaced 8/sec xprop forks in imac-gamepad-mouse with zero-fork libX11.so.6 ctypes lookup + adaptive 0.25s/0.008s select loop; (3) Eliminated 2s dmesg & 3.5s pactl/xrandr/PiP polling storms; (4) Added TCP_NODELAY + quantized SSE stick-noise filtering + ETag/304 asset caching + ShadowFB simpledrm; (5) Baked in /api/diagnostics/*, customos-diag CLI, Parent Menu [D] Diagnostics & [H] Live Perf HUD with 1-click USB/JSON export, and Gather The Crown v1.2.1.",
+  "changelog": "v3.6.0 Parent-Only Emulator & Connected ROM Directory + Deep System & Game Lag Fix: (1) Removed all emulator installers, ROM uploaders, USB imports, and GTC live-patch UI from Kids mode (strict Parent PIN 403 gating + Parent Menu [E] & Connected ROM Portal with SHA-256 download + _inbox auto-import + live retroarch/dolphin apt install); (2) Fixed DRI render group GPU acceleration (/dev/dri/renderD128), PERF_MODE=auto smart pacing, background Chromium sleep during external games, eliminated 10kHz parent rAF spin & optimized Canvas2D arcade games; (3) Replaced Dolphin Software Renderer with tuned OGL + speedhacks & tuned RetroArch; (4) Gather The Crown v1.3.0 crisp 3D engine overhaul.",
   "publisher": "AgorOS Official OTA Feed — Dea Vinci Co.",
   "artifacts": [
     {
       "id": "imac-update-bin",
-      "description": "Upgrade imac-update OTA client (cache-free GitHub API fallback)",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.5.1/imac-update",
+      "description": "Upgrade imac-update OTA client",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.6.0/imac-update",
       "sha256": "e6dc00d0c0da260bffba9b933df8c2ec354ec96eff8ed34f0a64c63d8c36c2c4",
       "size_bytes": 10387,
       "install_target": "/usr/local/bin/imac-update",
@@ -28,10 +28,10 @@
     },
     {
       "id": "imac-ai-hub-core",
-      "description": "v3.5.1 Anti-Skip Smoothness Daemons, Zero-Fork X11 Gamepad Mouse, Native Diagnostics & GTC v1.2.1",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.5.1/imac-ai-hub-core-v3.5.1.tar.gz",
-      "sha256": "7c8a0633be4b60656946d168ccaedb62e1b4baf5045a887692724ea3e4efb276",
-      "size_bytes": 127023614,
+      "description": "v3.6.0 Parent-Only Emulator/ROM Directory, DRI GPU Permissions, Tuned Dolphin/RetroArch & GTC v1.3.0",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.6.0/imac-ai-hub-core-v3.6.0.tar.gz",
+      "sha256": "63f78c62ac5971bcf34b64e7aa63d6ad9d24b54a1f13e6a80eaa4a5363176bc3",
+      "size_bytes": 127069259,
       "install_target": "/opt/imac-ai-hub",
       "post_install_cmd": "bash /opt/imac-ai-hub/install-ota-hook.sh --edition imacos"
     }

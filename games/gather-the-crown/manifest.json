@@ -1,10 +1,10 @@
 {
   "game": "gather-the-crown",
   "title": "Gather The Crown: Creats & Foes",
-  "version": "1.2.1",
-  "release_date": "2026-12-22",
-  "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/gtc-v1.2.1/gtc-patch-1.2.1.tar.gz",
-  "sha256": "95bd7cf084f502a1680ff2433f1176f6ed83b18a463b3bd09c71473fcdf59007",
-  "size_bytes": 13233317,
-  "notes": "v1.2.1 Anti-Skip Frame Pacing & Telemetry Patch: EMA delta-time smoothing, 1500ms dynamic resolution cooldown, zero-allocation controller bridge with idle sleep, and 1% Low / p95 / max frame telemetry streamed to iLearnOS Diagnostics."
+  "version": "1.3.0",
+  "release_date": "2026-12-23",
+  "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/gtc-v1.3.0/gtc-patch-1.3.0.tar.gz",
+  "sha256": "3626d27fc5a24e195a64c38fa4826e53e37d4e95796fa7a9e6f5bc760b39d645",
+  "size_bytes": 13234031,
+  "notes": "v1.3.0 Crisp & Fast 3D Engine Overhaul: fixes software-GL extreme resolution crush (0.24 floor -> >=352x198), MeshBasicMaterial static world props, camera-forward frustum culling, hidden sky/Alpine overdraw under software GL, 0-Hz parent rAF isolation, and Parent-only live patch gating."
 }

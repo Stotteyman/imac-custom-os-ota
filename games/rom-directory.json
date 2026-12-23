@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-22",
+  "tag": "roms-catalog-v1",
+  "connectedSites": [
+    {
+      "id": "archive-console",
+      "name": "Internet Archive \u2014 Console & Homebrew ROMs",
+      "url": "https://archive.org/details/consolelivingroom",
+      "description": "Public & historical console archives (auto-installs .zip/.nes/.gba/.sfc/.iso downloads in Parent Browser).",
+      "supportsApiSearch": true
+    },
+    {
+      "id": "archive-homebrew",
+      "name": "Internet Archive \u2014 PD & Open Homebrew ROMs",
+      "url": "https://archive.org/search?query=subject%3A%22homebrew%22+AND+mediatype%3Asoftware",
+      "description": "Original community-created NES, GB, GBA, SNES & GameCube homebrew games.",
+      "supportsApiSearch": true
+    },
+    {
+      "id": "myrient",
+      "name": "Myrient (No-Intro & Redump GameCube/Wii Archive)",
+      "url": "https://myrient.erista.me/files/",
+      "description": "Fast direct-download directory of Redump GameCube (.rvz/.iso) & No-Intro ROM sets (downloads auto-install).",
+      "supportsApiSearch": false
+    },
+    {
+      "id": "vimms",
+      "name": "Vimm's Lair \u2014 The Vault",
+      "url": "https://vimm.net/?p=vault",
+      "description": "Classic console disc & cartridge library (downloads saved to _inbox auto-install directly into iLearn).",
+      "supportsApiSearch": false
+    },
+    {
+      "id": "itch-roms",
+      "name": "itch.io \u2014 Playable NES / Game Boy / GBA ROMs",
+      "url": "https://itch.io/games/free/tag-rom",
+      "description": "Free indie homebrew .gb, .gbc, .gba, .nes & .sfc ROM releases.",
+      "supportsApiSearch": false
+    }
+  ],
+  "items": [
+    {
+      "id": "starlight-nes-homebrew",
+      "title": "Starlight Bounce",
+      "console": "NES",
+      "consoleId": "nes",
+      "engine": "retroarch",
+      "emoji": "\ud83c\udf1f",
+      "filename": "starlight-nes-homebrew.zip",
+      "romFilename": "Starlight Bounce Homebrew.nes",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v1/starlight-nes-homebrew.zip",
+      "sha256": "b57e074b4bf1ba1614b564aa90b23dc43f5b76f7bafcdc30681335fe739da0c7",
+      "sizeBytes": 276,
+      "description": "Original NES homebrew cart (.nes) with 6502 PPU palette & controller loop for RetroArch."
+    },
+    {
+      "id": "pocket-meadow-gb-homebrew",
+      "title": "Pocket Meadow",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "emoji": "\ud83c\udf3f",
+      "filename": "pocket-meadow-gb-homebrew.zip",
+      "romFilename": "Pocket Meadow Homebrew.gb",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v1/pocket-meadow-gb-homebrew.zip",
+      "sha256": "c6ce6d03a191b584d0762363dca54f3c55ce333cd9eef0e9781a58e0fe4f2151",
+      "sizeBytes": 305,
+      "description": "Original Game Boy homebrew ROM (.gb) with valid Nintendo header & checksum."
+    },
+    {
+      "id": "island-racer-gba-homebrew",
+      "title": "Island Racer",
+      "console": "Game Boy Advance",
+      "consoleId": "gba",
+      "engine": "retroarch",
+      "emoji": "\ud83c\udfce\ufe0f",
+      "filename": "island-racer-gba-homebrew.zip",
+      "romFilename": "Island Racer Homebrew.gba",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v1/island-racer-gba-homebrew.zip",
+      "sha256": "828df685b52f5ca2f731a6e6c5d49fa6aee28b96d35bb0fa9ccbd72647a82fe8",
+      "sizeBytes": 477,
+      "description": "Original GBA 32-bit ARM7TDMI homebrew ROM (.gba) ready for mGBA."
+    },
+    {
+      "id": "super-chime-snes-homebrew",
+      "title": "Super Chime World",
+      "console": "Super Nintendo",
+      "consoleId": "snes",
+      "engine": "retroarch",
+      "emoji": "\ud83c\udfb5",
+      "filename": "super-chime-snes-homebrew.zip",
+      "romFilename": "Super Chime World Homebrew.sfc",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v1/super-chime-snes-homebrew.zip",
+      "sha256": "fc402ec875c5d495d657ad0d036ab798174f4690b44a0a2e52d4f4041afafc82",
+      "sizeBytes": 496,
+      "description": "Original SNES 16-bit LoROM homebrew cart (.sfc) verified for Snes9x."
+    },
+    {
+      "id": "mega-star-md-homebrew",
+      "title": "Mega Star Blast",
+      "console": "Sega Genesis",
+      "consoleId": "genesis",
+      "engine": "retroarch",
+      "emoji": "\ud83d\ude80",
+      "filename": "mega-star-md-homebrew.zip",
+      "romFilename": "Mega Star Blast Homebrew.md",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v1/mega-star-md-homebrew.zip",
+      "sha256": "98ef6554a4251fd1b9ca4d44c047bb2e54d5bdadd9e8eb048b4003019614ae74",
+      "sizeBytes": 343,
+      "description": "Original Motorola 68000 Sega Genesis homebrew ROM (.md) for Genesis Plus GX."
+    },
+    {
+      "id": "cube-sanctuary-gc-homebrew",
+      "title": "Cube Sanctuary Demo",
+      "console": "GameCube",
+      "consoleId": "gamecube",
+      "engine": "dolphin",
+      "emoji": "\ud83e\uddca",
+      "filename": "cube-sanctuary-gc-homebrew.zip",
+      "romFilename": "Cube Sanctuary Demo (GameCube Homebrew).iso",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v1/cube-sanctuary-gc-homebrew.zip",
+      "sha256": "18afc371fdb0abaa2445b5efede3e94d8f172b60f4cab78f6ba5762673992156",
+      "sizeBytes": 2343,
+      "description": "Original GameCube homebrew disc (.iso, ID GHMB01) formatted cleanly for Dolphin Emulator."
+    }
+  ]
+}
