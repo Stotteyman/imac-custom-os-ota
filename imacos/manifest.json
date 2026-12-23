@@ -3,7 +3,7 @@
   "os_name": "iMacOS",
   "edition": "general-use",
   "channel": "stable",
-  "version": "3.6.0",
+  "version": "3.7.0",
   "release_date": "2026-12-23",
   "target_hardware": "all",
   "compatible_models": [
@@ -14,13 +14,13 @@
   ],
   "min_base_version": "1.0.0",
   "rollback_safe": true,
-  "changelog": "v3.6.0 Parent-Only Emulator & Connected ROM Directory + Deep System & Game Lag Fix: (1) Removed all emulator installers, ROM uploaders, USB imports, and GTC live-patch UI from Kids mode (strict Parent PIN 403 gating + Parent Menu [E] & Connected ROM Portal with SHA-256 download + _inbox auto-import + live retroarch/dolphin apt install); (2) Fixed DRI render group GPU acceleration (/dev/dri/renderD128), PERF_MODE=auto smart pacing, background Chromium sleep during external games, eliminated 10kHz parent rAF spin & optimized Canvas2D arcade games; (3) Replaced Dolphin Software Renderer with tuned OGL + speedhacks & tuned RetroArch; (4) Gather The Crown v1.3.0 crisp 3D engine overhaul.",
+  "changelog": "v3.7.0 Single-Foreground Window Exclusivity, Multi-Mirror Direct-Download ROM Catalog (roms-catalog-v2, 151 games + 16 verified playable homebrew ROMs), Free Console BIOS Pack + Formatted Memory Cards + Standalone Console Boot, 4 100+ FPS 2-Player Split-Screen Games, Minimal-Process OS Bloat Masking, Full Bluetooth 1P/2P Auto-Reconnect, Wi-Fi Installable Parent Management PWA (/parent-app + HMAC-SHA256 + QR), and 100/100 OS Diagnostics Health Score.",
   "publisher": "AgorOS Official OTA Feed — Dea Vinci Co.",
   "artifacts": [
     {
       "id": "imac-update-bin",
       "description": "Upgrade imac-update OTA client",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.6.0/imac-update",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.7.0/imac-update",
       "sha256": "e6dc00d0c0da260bffba9b933df8c2ec354ec96eff8ed34f0a64c63d8c36c2c4",
       "size_bytes": 10387,
       "install_target": "/usr/local/bin/imac-update",
@@ -28,10 +28,10 @@
     },
     {
       "id": "imac-ai-hub-core",
-      "description": "v3.6.0 Parent-Only Emulator/ROM Directory, DRI GPU Permissions, Tuned Dolphin/RetroArch & GTC v1.3.0",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.6.0/imac-ai-hub-core-v3.6.0.tar.gz",
-      "sha256": "63f78c62ac5971bcf34b64e7aa63d6ad9d24b54a1f13e6a80eaa4a5363176bc3",
-      "size_bytes": 127069259,
+      "description": "v3.7.0 Window Exclusivity, Multi-Mirror ROMs, BIOS/Memory Cards, Minimal-Process Tuner & Wi-Fi Parent PWA",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.7.0/imac-ai-hub-core-v3.7.0.tar.gz",
+      "sha256": "4bc347c72ddea61266bc46a98203a0f4bdad904c2048efe10921fdd6053aeabc",
+      "size_bytes": 127139096,
       "install_target": "/opt/imac-ai-hub",
       "post_install_cmd": "bash /opt/imac-ai-hub/install-ota-hook.sh --edition imacos"
     }

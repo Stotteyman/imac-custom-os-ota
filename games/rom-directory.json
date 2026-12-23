@@ -1,128 +1,3064 @@
 {
-  "schemaVersion": 1,
-  "updatedAt": "2026-12-22",
-  "tag": "roms-catalog-v1",
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-23",
+  "tag": "roms-catalog-v2",
+  "totalGames": 151,
+  "biosPack": {
+    "filename": "free-console-bios-pack.zip",
+    "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/free-console-bios-pack.zip",
+    "mirrors": [
+      "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/free-console-bios-pack.zip",
+      "https://buildbot.libretro.com/assets/system/Dolphin.zip"
+    ],
+    "sha256": "2a9bca846302e8d3f4fa5bfa82a944e947f05f9ee475caa8660916307d48102f",
+    "sizeBytes": 537226,
+    "files": [
+      "Sys/ApprovedInis.json",
+      "Sys/GC/dsp_coef.bin",
+      "Sys/GC/dsp_rom.bin",
+      "Sys/GC/font-licenses.txt",
+      "Sys/GC/font_japanese.bin",
+      "Sys/GC/font_western.bin",
+      "Sys/codehandler.bin",
+      "Sys/totaldb.dsy"
+    ]
+  },
   "connectedSites": [
+    {
+      "id": "libretro-buildbot",
+      "name": "Libretro Buildbot \u2014 Official Homebrew & Test ROMs",
+      "url": "https://buildbot.libretro.com/assets/cores/",
+      "description": "Official fast HTTP mirrors of verified NES, SNES, GB, GBA, Genesis, N64, GameCube & PS1 homebrew.",
+      "supportsApiSearch": false
+    },
+    {
+      "id": "gbdev-database",
+      "name": "GBDev Homebrew Hub & GitHub Database (1,400+ ROMs)",
+      "url": "https://github.com/gbdev/database",
+      "description": "Open-source community database of free Game Boy, GBC & GBA homebrew cartridges.",
+      "supportsApiSearch": true
+    },
     {
       "id": "archive-console",
       "name": "Internet Archive \u2014 Console & Homebrew ROMs",
       "url": "https://archive.org/details/consolelivingroom",
-      "description": "Public & historical console archives (auto-installs .zip/.nes/.gba/.sfc/.iso downloads in Parent Browser).",
-      "supportsApiSearch": true
-    },
-    {
-      "id": "archive-homebrew",
-      "name": "Internet Archive \u2014 PD & Open Homebrew ROMs",
-      "url": "https://archive.org/search?query=subject%3A%22homebrew%22+AND+mediatype%3Asoftware",
-      "description": "Original community-created NES, GB, GBA, SNES & GameCube homebrew games.",
+      "description": "Public & historical console archives with live API search and direct download.",
       "supportsApiSearch": true
     },
     {
       "id": "myrient",
       "name": "Myrient (No-Intro & Redump GameCube/Wii Archive)",
       "url": "https://myrient.erista.me/files/",
-      "description": "Fast direct-download directory of Redump GameCube (.rvz/.iso) & No-Intro ROM sets (downloads auto-install).",
+      "description": "Fast HTTP directory of Redump GameCube (.rvz/.iso) & No-Intro ROM sets (.zip downloads auto-install).",
       "supportsApiSearch": false
     },
     {
       "id": "vimms",
       "name": "Vimm's Lair \u2014 The Vault",
       "url": "https://vimm.net/?p=vault",
-      "description": "Classic console disc & cartridge library (downloads saved to _inbox auto-install directly into iLearn).",
+      "description": "Classic console library (.zip/.7z downloads saved in Parent Browser auto-install via _inbox).",
+      "supportsApiSearch": false
+    },
+    {
+      "id": "cdromance",
+      "name": "CDRomance / RetroGameTalk \u2014 Console & PS1/GC Repository",
+      "url": "https://retrogametalk.com/repository/",
+      "description": "Community console & translated ROM repository (Parent Browser downloads auto-extract to Kids Library).",
       "supportsApiSearch": false
     },
     {
       "id": "itch-roms",
-      "name": "itch.io \u2014 Playable NES / Game Boy / GBA ROMs",
+      "name": "itch.io \u2014 Free Indie Console ROMs (.gb / .gba / .nes)",
       "url": "https://itch.io/games/free/tag-rom",
-      "description": "Free indie homebrew .gb, .gbc, .gba, .nes & .sfc ROM releases.",
+      "description": "Hundreds of free modern indie ROM releases.",
       "supportsApiSearch": false
     }
   ],
   "items": [
     {
-      "id": "starlight-nes-homebrew",
-      "title": "Starlight Bounce",
+      "id": "nova-the-squirrel-nes",
+      "title": "Nova the Squirrel",
       "console": "NES",
       "consoleId": "nes",
       "engine": "retroarch",
-      "emoji": "\ud83c\udf1f",
-      "filename": "starlight-nes-homebrew.zip",
-      "romFilename": "Starlight Bounce Homebrew.nes",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v1/starlight-nes-homebrew.zip",
-      "sha256": "b57e074b4bf1ba1614b564aa90b23dc43f5b76f7bafcdc30681335fe739da0c7",
-      "sizeBytes": 276,
-      "description": "Original NES homebrew cart (.nes) with 6502 PPU palette & controller loop for RetroArch."
+      "players": "1P",
+      "emoji": "\ud83d\udc3f\ufe0f",
+      "filename": "nova-the-squirrel-nes.zip",
+      "romFilename": "Nova the Squirrel.nes",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/nova-the-squirrel-nes.zip",
+      "mirrors": [
+        "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/nova-the-squirrel-nes.zip",
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Nova%20the%20Squirrel.nes"
+      ],
+      "sha256": "34838ef49cb38fc3b6dc678f3ebb9313aab88bd0b65b9e66eba0256588c87919",
+      "sizeBytes": 137074,
+      "romSizeBytes": 262160,
+      "license": "Open-Source / Redistributable Homebrew",
+      "description": "Full multi-level open-source NES platformer with power-ups, music, and pixel art."
     },
     {
-      "id": "pocket-meadow-gb-homebrew",
-      "title": "Pocket Meadow",
+      "id": "bobl-nes",
+      "title": "Bobl (Bubble Bounce)",
+      "console": "NES",
+      "consoleId": "nes",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83e\udee7",
+      "filename": "bobl-nes.zip",
+      "romFilename": "Bobl (v1.1).nes",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/bobl-nes.zip",
+      "mirrors": [
+        "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/bobl-nes.zip",
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Bobl%20%28v1.1%29.nes"
+      ],
+      "sha256": "a8e5f767e63fa046b91b62d4e4b7a68ba619657a5aa0899c291a34594a1ddbae",
+      "sizeBytes": 41154,
+      "romSizeBytes": 65552,
+      "license": "Open-Source / Redistributable Homebrew",
+      "description": "Playable NES adventure where you float a bouncing bubble through obstacle stages."
+    },
+    {
+      "id": "alter-ego-nes",
+      "title": "Alter Ego",
+      "console": "NES",
+      "consoleId": "nes",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83e\ude9e",
+      "filename": "alter-ego-nes.zip",
+      "romFilename": "Alter Ego.nes",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/alter-ego-nes.zip",
+      "mirrors": [
+        "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/alter-ego-nes.zip",
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Alter%20Ego.nes"
+      ],
+      "sha256": "d17684e03137d7bec4622abad00d294f28d11156e71e7af4766012b02e6d7994",
+      "sizeBytes": 18616,
+      "romSizeBytes": 40976,
+      "license": "Open-Source / Redistributable Homebrew",
+      "description": "Mirror-world puzzle platformer port for NES with synchronized twin movement."
+    },
+    {
+      "id": "lj65-tetris-nes",
+      "title": "LJ65 Block Puzzle",
+      "console": "NES",
+      "consoleId": "nes",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83e\uddf1",
+      "filename": "lj65-tetris-nes.zip",
+      "romFilename": "LJ65.nes",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/lj65-tetris-nes.zip",
+      "mirrors": [
+        "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/lj65-tetris-nes.zip",
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/LJ65.zip"
+      ],
+      "sha256": "144892657a88a0d252d180837cb6957abd4469db0dab2fe8817a82c50f812f6c",
+      "sizeBytes": 28783,
+      "romSizeBytes": 24592,
+      "license": "Open-Source / Redistributable Homebrew",
+      "description": "Classic falling-blocks puzzle homebrew for NES with crisp controls & sound."
+    },
+    {
+      "id": "spacegulls-nes",
+      "title": "Spacegulls",
+      "console": "NES",
+      "consoleId": "nes",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83d\udd4a\ufe0f",
+      "filename": "spacegulls-nes.zip",
+      "romFilename": "Spacegulls (v1.1).nes",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/spacegulls-nes.zip",
+      "mirrors": [
+        "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/spacegulls-nes.zip",
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Spacegulls%20%28v1.1%29.nes"
+      ],
+      "sha256": "52f33ed2c8a140d256a3dfaae59ba104b59ebb3cad8ffec2b9c4aafa959dea1c",
+      "sizeBytes": 40169,
+      "romSizeBytes": 65552,
+      "license": "Open-Source / Redistributable Homebrew",
+      "description": "Fast-paced NES action game starring high-flying Spacegulls."
+    },
+    {
+      "id": "tobu-tobu-girl-gb",
+      "title": "Tobu Tobu Girl",
       "console": "Game Boy",
       "consoleId": "gb",
       "engine": "retroarch",
-      "emoji": "\ud83c\udf3f",
-      "filename": "pocket-meadow-gb-homebrew.zip",
-      "romFilename": "Pocket Meadow Homebrew.gb",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v1/pocket-meadow-gb-homebrew.zip",
-      "sha256": "c6ce6d03a191b584d0762363dca54f3c55ce333cd9eef0e9781a58e0fe4f2151",
-      "sizeBytes": 305,
-      "description": "Original Game Boy homebrew ROM (.gb) with valid Nintendo header & checksum."
+      "players": "1P",
+      "emoji": "\ud83d\udc31",
+      "filename": "tobu-tobu-girl-gb.zip",
+      "romFilename": "Tobu Tobu Girl.gb",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/tobu-tobu-girl-gb.zip",
+      "mirrors": [
+        "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/tobu-tobu-girl-gb.zip",
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20GameBoy/Tobu%20Tobu%20Girl.zip"
+      ],
+      "sha256": "f587a34e55a06bc6a6fb9ab848067f5f61c83c6b72199fa14ddd7bb06ece665f",
+      "sizeBytes": 58950,
+      "romSizeBytes": 262144,
+      "license": "Open-Source / Redistributable Homebrew",
+      "description": "Acclaimed open-source Game Boy arcade jumper: bounce higher to rescue your cat!"
     },
     {
-      "id": "island-racer-gba-homebrew",
-      "title": "Island Racer",
+      "id": "sheep-it-up-gb",
+      "title": "Sheep It Up!",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83d\udc11",
+      "filename": "sheep-it-up-gb.zip",
+      "romFilename": "sheepitup.gb",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/sheep-it-up-gb.zip",
+      "mirrors": [
+        "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/sheep-it-up-gb.zip",
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20GameBoy/Sheep%20It%20Up.zip"
+      ],
+      "sha256": "144e83cfc795a705933f49f9e41865dd56c60ebb8e94deb4b027bf220093ab18",
+      "sizeBytes": 13101,
+      "romSizeBytes": 32768,
+      "license": "Open-Source / Redistributable Homebrew",
+      "description": "Original Game Boy vertical platformer where a sheep hops velcro platforms skyward."
+    },
+    {
+      "id": "deadeus-gb",
+      "title": "Deadeus",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83d\udcdc",
+      "filename": "deadeus-gb.zip",
+      "romFilename": "Deadeus.gb",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/deadeus-gb.zip",
+      "mirrors": [
+        "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/deadeus-gb.zip",
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20GameBoy/Deadeus.gb"
+      ],
+      "sha256": "ad2d7aa8955f10301ffcd00cc0ef29e954a3a7ce54fe49237228c36129abc0cf",
+      "sizeBytes": 155917,
+      "romSizeBytes": 1048576,
+      "license": "Open-Source / Redistributable Homebrew",
+      "description": "Open-source Game Boy adventure exploration game with multiple endings."
+    },
+    {
+      "id": "celeste-classic-gba",
+      "title": "Celeste Classic (GBA)",
       "console": "Game Boy Advance",
       "consoleId": "gba",
       "engine": "retroarch",
-      "emoji": "\ud83c\udfce\ufe0f",
-      "filename": "island-racer-gba-homebrew.zip",
-      "romFilename": "Island Racer Homebrew.gba",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v1/island-racer-gba-homebrew.zip",
-      "sha256": "828df685b52f5ca2f731a6e6c5d49fa6aee28b96d35bb0fa9ccbd72647a82fe8",
-      "sizeBytes": 477,
-      "description": "Original GBA 32-bit ARM7TDMI homebrew ROM (.gba) ready for mGBA."
+      "players": "1P",
+      "emoji": "\ud83c\udfd4\ufe0f",
+      "filename": "celeste-classic-gba.zip",
+      "romFilename": "Celeste Classic (v1.0).gba",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/celeste-classic-gba.zip",
+      "mirrors": [
+        "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/celeste-classic-gba.zip",
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20GameBoy%20Advance/Celeste%20Classic%20%28v1.0%29.zip"
+      ],
+      "sha256": "f285ee64001ad0bdf2fbcf9d5990907a0f4d350975370f6cd8079ba222a9a47b",
+      "sizeBytes": 871945,
+      "romSizeBytes": 5416932,
+      "license": "Open-Source / Redistributable Homebrew",
+      "description": "Playable Game Boy Advance port of Celeste Classic with air-dash mountain climbing."
     },
     {
-      "id": "super-chime-snes-homebrew",
-      "title": "Super Chime World",
+      "id": "nwarp-daisakusen-snes",
+      "title": "N-Warp Daisakusen (Multiplayer)",
       "console": "Super Nintendo",
       "consoleId": "snes",
       "engine": "retroarch",
-      "emoji": "\ud83c\udfb5",
-      "filename": "super-chime-snes-homebrew.zip",
-      "romFilename": "Super Chime World Homebrew.sfc",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v1/super-chime-snes-homebrew.zip",
-      "sha256": "fc402ec875c5d495d657ad0d036ab798174f4690b44a0a2e52d4f4041afafc82",
-      "sizeBytes": 496,
-      "description": "Original SNES 16-bit LoROM homebrew cart (.sfc) verified for Snes9x."
+      "players": "1-4P",
+      "emoji": "\u2694\ufe0f",
+      "filename": "nwarp-daisakusen-snes.zip",
+      "romFilename": "N-Warp Daisakusen (Europe).sfc",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/nwarp-daisakusen-snes.zip",
+      "mirrors": [
+        "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/nwarp-daisakusen-snes.zip",
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Super%20Nintendo%20Entertainment%20System/N-Warp%20Daisakusen%20%28Europe%29.zip"
+      ],
+      "sha256": "3264b07c0257f2d8f5e7206902c9fd8db43388e6920e6798ecb0b9936bdefc91",
+      "sizeBytes": 1225354,
+      "romSizeBytes": 2097152,
+      "license": "Open-Source / Redistributable Homebrew",
+      "description": "Multiplayer SNES arena battle homebrew supporting 2-4 players on shared controllers!"
     },
     {
-      "id": "mega-star-md-homebrew",
-      "title": "Mega Star Blast",
+      "id": "super-boss-gaiden-snes",
+      "title": "Super Boss Gaiden",
+      "console": "Super Nintendo",
+      "consoleId": "snes",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "super-boss-gaiden-snes.zip",
+      "romFilename": "Super Boss Gaiden (J) (V1.0).sfc",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/super-boss-gaiden-snes.zip",
+      "mirrors": [
+        "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/super-boss-gaiden-snes.zip",
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Super%20Nintendo%20Entertainment%20System/Super%20Boss%20Gaiden%20%28Japan%29.zip"
+      ],
+      "sha256": "b31ef2177e79e7e06854b4ed511f0eaa9ea6c5a8174315fa809f60d2861b08f5",
+      "sizeBytes": 2779352,
+      "romSizeBytes": 524288,
+      "license": "Open-Source / Redistributable Homebrew",
+      "description": "Playable SNES homebrew comedy platformer with pixel art sprites & boss battles."
+    },
+    {
+      "id": "cave-story-genesis",
+      "title": "Cave Story (Genesis)",
       "console": "Sega Genesis",
       "consoleId": "genesis",
       "engine": "retroarch",
-      "emoji": "\ud83d\ude80",
-      "filename": "mega-star-md-homebrew.zip",
-      "romFilename": "Mega Star Blast Homebrew.md",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v1/mega-star-md-homebrew.zip",
-      "sha256": "98ef6554a4251fd1b9ca4d44c047bb2e54d5bdadd9e8eb048b4003019614ae74",
-      "sizeBytes": 343,
-      "description": "Original Motorola 68000 Sega Genesis homebrew ROM (.md) for Genesis Plus GX."
+      "players": "1P",
+      "emoji": "\ud83e\udde2",
+      "filename": "cave-story-genesis.zip",
+      "romFilename": "Cave Story (v0.7.0).md",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/cave-story-genesis.zip",
+      "mirrors": [
+        "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/cave-story-genesis.zip",
+        "https://buildbot.libretro.com/assets/cores/Sega%20-%20Mega%20Drive%20-%20Genesis/Cave%20Story%20%28v0.7.0%29.zip"
+      ],
+      "sha256": "53fee58f95f2d7f90d1e4b2ea4bc95620c315df0b3f4fad6f82885ac85491799",
+      "sizeBytes": 1501454,
+      "romSizeBytes": 4194304,
+      "license": "Open-Source / Redistributable Homebrew",
+      "description": "Playable Sega Mega Drive / Genesis homebrew port of Cave Story (MD Engine)."
     },
     {
-      "id": "cube-sanctuary-gc-homebrew",
-      "title": "Cube Sanctuary Demo",
+      "id": "ultimate-tetris-genesis",
+      "title": "Ultimate Tetris",
+      "console": "Sega Genesis",
+      "consoleId": "genesis",
+      "engine": "retroarch",
+      "players": "1-2P",
+      "emoji": "\ud83d\udfe6",
+      "filename": "ultimate-tetris-genesis.zip",
+      "romFilename": "Ultimate Tetris.md",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/ultimate-tetris-genesis.zip",
+      "mirrors": [
+        "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/ultimate-tetris-genesis.zip",
+        "https://buildbot.libretro.com/assets/cores/Sega%20-%20Mega%20Drive%20-%20Genesis/Ultimate%20Tetris.md"
+      ],
+      "sha256": "81c2bd4899d38f03917910f79b666d4c337d4b0d70104a6712544694c7dd08c8",
+      "sizeBytes": 328595,
+      "romSizeBytes": 851673,
+      "license": "Open-Source / Redistributable Homebrew",
+      "description": "2-Player Sega Genesis block puzzle homebrew (.md) ready for couch multiplayer."
+    },
+    {
+      "id": "flappy-bird-n64",
+      "title": "Flappy Bird (N64)",
+      "console": "Nintendo 64",
+      "consoleId": "n64",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83d\udc26",
+      "filename": "flappy-bird-n64.zip",
+      "romFilename": "Flappy Bird.z64",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/flappy-bird-n64.zip",
+      "mirrors": [
+        "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/flappy-bird-n64.zip",
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%2064/Flappy%20Bird.zip"
+      ],
+      "sha256": "1c5eb34ff3eb15f83083333376bc9e36e6f35ce7a1c13d490632e7a213bd6621",
+      "sizeBytes": 549323,
+      "romSizeBytes": 1052672,
+      "license": "Open-Source / Redistributable Homebrew",
+      "description": "Open-source Nintendo 64 homebrew arcade port (.z64/.n64)."
+    },
+    {
+      "id": "super-methane-brothers-gc",
+      "title": "Super Methane Brothers (GameCube)",
       "console": "GameCube",
       "consoleId": "gamecube",
       "engine": "dolphin",
+      "players": "1-2P",
       "emoji": "\ud83e\uddca",
-      "filename": "cube-sanctuary-gc-homebrew.zip",
-      "romFilename": "Cube Sanctuary Demo (GameCube Homebrew).iso",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v1/cube-sanctuary-gc-homebrew.zip",
-      "sha256": "18afc371fdb0abaa2445b5efede3e94d8f172b60f4cab78f6ba5762673992156",
-      "sizeBytes": 2343,
-      "description": "Original GameCube homebrew disc (.iso, ID GHMB01) formatted cleanly for Dolphin Emulator."
+      "filename": "super-methane-brothers-gc.zip",
+      "romFilename": "Super Methane Brothers.dol",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/super-methane-brothers-gc.zip",
+      "mirrors": [
+        "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/super-methane-brothers-gc.zip",
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20GameCube%20-%20Wii/Super%20Methane%20Brothers.zip"
+      ],
+      "sha256": "2aefe5a45cfae3aa513afc0fee899fccb73ab61b6ebd522f0ae3d6a8fbb11121",
+      "sizeBytes": 3704729,
+      "romSizeBytes": 5668768,
+      "license": "Open-Source / Redistributable Homebrew",
+      "description": "Real open-source 1-2P arcade platformer (.dol) compiled for Nintendo GameCube / Dolphin!"
+    },
+    {
+      "id": "test-suite-ps1",
+      "title": "PS1 Console & Pad Test Suite",
+      "console": "PlayStation",
+      "consoleId": "psx",
+      "engine": "retroarch",
+      "players": "1-2P",
+      "emoji": "\ud83d\udcbf",
+      "filename": "ps1-test-suite.zip",
+      "romFilename": "240pTestSuitePS1-EMU.cue",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/ps1-test-suite.zip",
+      "mirrors": [
+        "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/roms-catalog-v2/ps1-test-suite.zip",
+        "https://buildbot.libretro.com/assets/cores/Sony%20-%20PlayStation/240pTestSuitePS1-EMU.zip"
+      ],
+      "sha256": "f0c7c8667338fa5cac07e7859730bf640d6551ac712238092da9fcc4cabe752e",
+      "sizeBytes": 209926,
+      "romSizeBytes": 81,
+      "license": "Open-Source / Redistributable Homebrew",
+      "description": "Open-source PlayStation homebrew disc testing controller buttons, colors & audio."
+    },
+    {
+      "id": "libretro-nes-240p-test-suite",
+      "title": "240p Test Suite",
+      "console": "NES",
+      "consoleId": "nes",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udf1f",
+      "filename": "240p Test Suite.nes",
+      "romFilename": "240p Test Suite.nes",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/240p%20Test%20Suite.nes",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/240p%20Test%20Suite.nes"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download NES open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-nes-chrono-knight",
+      "title": "Chrono Knight",
+      "console": "NES",
+      "consoleId": "nes",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udf1f",
+      "filename": "Chrono Knight.nes",
+      "romFilename": "Chrono Knight.nes",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Chrono%20Knight.nes",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Chrono%20Knight.nes"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download NES open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-nes-concentration-room",
+      "title": "Concentration Room",
+      "console": "NES",
+      "consoleId": "nes",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udf1f",
+      "filename": "Concentration Room (v0.02a).zip",
+      "romFilename": "Concentration Room (v0.02a).zip",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Concentration%20Room%20%28v0.02a%29.zip",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Concentration%20Room%20%28v0.02a%29.zip"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download NES open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-nes-curse-of-the-shadow",
+      "title": "Curse of the Shadow",
+      "console": "NES",
+      "consoleId": "nes",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udf1f",
+      "filename": "Curse of the Shadow (Prototype).nes",
+      "romFilename": "Curse of the Shadow (Prototype).nes",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Curse%20of%20the%20Shadow%20%28Prototype%29.nes",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Curse%20of%20the%20Shadow%20%28Prototype%29.nes"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download NES open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-nes-forgotten-in-time",
+      "title": "Forgotten In Time",
+      "console": "NES",
+      "consoleId": "nes",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udf1f",
+      "filename": "Forgotten In Time (Demo).nes",
+      "romFilename": "Forgotten In Time (Demo).nes",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Forgotten%20In%20Time%20%28Demo%29.nes",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Forgotten%20In%20Time%20%28Demo%29.nes"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download NES open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-nes-indivisible",
+      "title": "Indivisible",
+      "console": "NES",
+      "consoleId": "nes",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udf1f",
+      "filename": "Indivisible.zip",
+      "romFilename": "Indivisible.zip",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Indivisible.zip",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Indivisible.zip"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download NES open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-nes-ntsc-chroma-luma-crosstalk-test",
+      "title": "NTSC Chroma Luma Crosstalk Test",
+      "console": "NES",
+      "consoleId": "nes",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udf1f",
+      "filename": "NTSC Chroma Luma Crosstalk Test.nes",
+      "romFilename": "NTSC Chroma Luma Crosstalk Test.nes",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/NTSC%20Chroma%20Luma%20Crosstalk%20Test.nes",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/NTSC%20Chroma%20Luma%20Crosstalk%20Test.nes"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download NES open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-nes-odyssey-1156-demo",
+      "title": "Odyssey 1156 demo",
+      "console": "NES",
+      "consoleId": "nes",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udf1f",
+      "filename": "Odyssey 1156 demo.NES",
+      "romFilename": "Odyssey 1156 demo.NES",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Odyssey%201156%20demo.NES",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Odyssey%201156%20demo.NES"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download NES open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-nes-project-dart",
+      "title": "Project DART",
+      "console": "NES",
+      "consoleId": "nes",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udf1f",
+      "filename": "Project DART (v1.0).nes",
+      "romFilename": "Project DART (v1.0).nes",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Project%20DART%20%28v1.0%29.nes",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Project%20DART%20%28v1.0%29.nes"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download NES open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-nes-proto-dere",
+      "title": "PROTO DERE",
+      "console": "NES",
+      "consoleId": "nes",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udf1f",
+      "filename": "PROTO DERE.zip",
+      "romFilename": "PROTO DERE.zip",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/PROTO%20DERE.zip",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/PROTO%20DERE.zip"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download NES open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-nes-rumblefest-89",
+      "title": "Rumblefest 89",
+      "console": "NES",
+      "consoleId": "nes",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udf1f",
+      "filename": "Rumblefest 89.nes",
+      "romFilename": "Rumblefest 89.nes",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Rumblefest%2089.nes",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Rumblefest%2089.nes"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download NES open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-nes-shadow-animus",
+      "title": "Shadow Animus",
+      "console": "NES",
+      "consoleId": "nes",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udf1f",
+      "filename": "Shadow Animus.nes",
+      "romFilename": "Shadow Animus.nes",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Shadow%20Animus.nes",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Shadow%20Animus.nes"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download NES open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-nes-super-bat-puncher",
+      "title": "Super Bat Puncher",
+      "console": "NES",
+      "consoleId": "nes",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udf1f",
+      "filename": "Super Bat Puncher (Demo).nes",
+      "romFilename": "Super Bat Puncher (Demo).nes",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Super%20Bat%20Puncher%20%28Demo%29.nes",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Super%20Bat%20Puncher%20%28Demo%29.nes"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download NES open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-nes-super-tilt-bro",
+      "title": "Super Tilt Bro",
+      "console": "NES",
+      "consoleId": "nes",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udf1f",
+      "filename": "Super Tilt Bro (Europe).nes",
+      "romFilename": "Super Tilt Bro (Europe).nes",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Super%20Tilt%20Bro%20%28Europe%29.nes",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Super%20Tilt%20Bro%20%28Europe%29.nes"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download NES open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-nes-super-tilt-bro-usa",
+      "title": "Super Tilt Bro (USA)",
+      "console": "NES",
+      "consoleId": "nes",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udf1f",
+      "filename": "Super Tilt Bro (USA).nes",
+      "romFilename": "Super Tilt Bro (USA).nes",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Super%20Tilt%20Bro%20%28USA%29.nes",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Super%20Tilt%20Bro%20%28USA%29.nes"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download NES open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-nes-teletime",
+      "title": "Teletime",
+      "console": "NES",
+      "consoleId": "nes",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udf1f",
+      "filename": "Teletime (Homebrew).zip",
+      "romFilename": "Teletime (Homebrew).zip",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Teletime%20%28Homebrew%29.zip",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Teletime%20%28Homebrew%29.zip"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download NES open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-nes-the-drunk-time-traveler-s-fiancee",
+      "title": "The Drunk Time Traveler's Fiancee",
+      "console": "NES",
+      "consoleId": "nes",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udf1f",
+      "filename": "The Drunk Time Traveler's Fiancee.nes",
+      "romFilename": "The Drunk Time Traveler's Fiancee.nes",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/The%20Drunk%20Time%20Traveler%27s%20Fiancee.nes",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/The%20Drunk%20Time%20Traveler%27s%20Fiancee.nes"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download NES open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-nes-the-tower-of-turmoil",
+      "title": "The Tower of Turmoil",
+      "console": "NES",
+      "consoleId": "nes",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udf1f",
+      "filename": "The Tower of Turmoil (v1.03).nes",
+      "romFilename": "The Tower of Turmoil (v1.03).nes",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/The%20Tower%20of%20Turmoil%20%28v1.03%29.nes",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/The%20Tower%20of%20Turmoil%20%28v1.03%29.nes"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download NES open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-nes-thelassophobe",
+      "title": "Thelassophobe",
+      "console": "NES",
+      "consoleId": "nes",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udf1f",
+      "filename": "Thelassophobe (Demo).nes",
+      "romFilename": "Thelassophobe (Demo).nes",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Thelassophobe%20%28Demo%29.nes",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Thelassophobe%20%28Demo%29.nes"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download NES open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-nes-twin-dragons",
+      "title": "Twin Dragons",
+      "console": "NES",
+      "consoleId": "nes",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udf1f",
+      "filename": "Twin Dragons.nes",
+      "romFilename": "Twin Dragons.nes",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Twin%20Dragons.nes",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Twin%20Dragons.nes"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download NES open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-nes-what-remains",
+      "title": "What Remains",
+      "console": "NES",
+      "consoleId": "nes",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udf1f",
+      "filename": "What Remains (v1.0.2).nes",
+      "romFilename": "What Remains (v1.0.2).nes",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/What%20Remains%20%28v1.0.2%29.nes",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/What%20Remains%20%28v1.0.2%29.nes"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download NES open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-snes-240ptestsuite-snes-latest",
+      "title": "240pTestSuite-SNES-latest",
+      "console": "Super Nintendo",
+      "consoleId": "snes",
+      "engine": "retroarch",
+      "players": "1-2P",
+      "emoji": "\ud83c\udfb5",
+      "filename": "240pTestSuite-SNES-latest.zip",
+      "romFilename": "240pTestSuite-SNES-latest.zip",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Super%20Nintendo%20Entertainment%20System/240pTestSuite-SNES-latest.zip",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Super%20Nintendo%20Entertainment%20System/240pTestSuite-SNES-latest.zip"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download Super Nintendo open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-snes-keepingsnesalive",
+      "title": "KeepingSNESalive",
+      "console": "Super Nintendo",
+      "consoleId": "snes",
+      "engine": "retroarch",
+      "players": "1-2P",
+      "emoji": "\ud83c\udfb5",
+      "filename": "KeepingSNESalive.sfc",
+      "romFilename": "KeepingSNESalive.sfc",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Super%20Nintendo%20Entertainment%20System/KeepingSNESalive.sfc",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Super%20Nintendo%20Entertainment%20System/KeepingSNESalive.sfc"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download Super Nintendo open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-gb-demo",
+      "title": "demo",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udf3f",
+      "filename": "demo.gb",
+      "romFilename": "demo.gb",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20GameBoy/demo.gb",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20GameBoy/demo.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download Game Boy open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-gb-gunman-clive",
+      "title": "Gunman Clive",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udf3f",
+      "filename": "Gunman Clive (USA) (Demo).zip",
+      "romFilename": "Gunman Clive (USA) (Demo).zip",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20GameBoy/Gunman%20Clive%20%28USA%29%20%28Demo%29.zip",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20GameBoy/Gunman%20Clive%20%28USA%29%20%28Demo%29.zip"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download Game Boy open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-gb-infinity",
+      "title": "Infinity",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udf3f",
+      "filename": "Infinity (USA) (Preview).zip",
+      "romFilename": "Infinity (USA) (Preview).zip",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20GameBoy/Infinity%20%28USA%29%20%28Preview%29.zip",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20GameBoy/Infinity%20%28USA%29%20%28Preview%29.zip"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download Game Boy open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-gb-kaijufeeder",
+      "title": "KaijuFeeder",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udf3f",
+      "filename": "KaijuFeeder.zip",
+      "romFilename": "KaijuFeeder.zip",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20GameBoy/KaijuFeeder.zip",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20GameBoy/KaijuFeeder.zip"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download Game Boy open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-gb-mona-and-the-witch-hat",
+      "title": "Mona And The Witch Hat",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udf3f",
+      "filename": "Mona And The Witch Hat.zip",
+      "romFilename": "Mona And The Witch Hat.zip",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20GameBoy/Mona%20And%20The%20Witch%20Hat.zip",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20GameBoy/Mona%20And%20The%20Witch%20Hat.zip"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download Game Boy open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-gb-polkasheep",
+      "title": "PolkaSheep",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udf3f",
+      "filename": "PolkaSheep.zip",
+      "romFilename": "PolkaSheep.zip",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20GameBoy/PolkaSheep.zip",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20GameBoy/PolkaSheep.zip"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download Game Boy open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-gb-pretty-princess-castle-escape",
+      "title": "Pretty Princess' Castle Escape",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udf3f",
+      "filename": "Pretty Princess' Castle Escape.zip",
+      "romFilename": "Pretty Princess' Castle Escape.zip",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20GameBoy/Pretty%20Princess%27%20Castle%20Escape.zip",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20GameBoy/Pretty%20Princess%27%20Castle%20Escape.zip"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download Game Boy open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-gb-super-princess-2092-exodus",
+      "title": "Super Princess 2092 Exodus",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udf3f",
+      "filename": "Super Princess 2092 Exodus.zip",
+      "romFilename": "Super Princess 2092 Exodus.zip",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20GameBoy/Super%20Princess%202092%20Exodus.zip",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20GameBoy/Super%20Princess%202092%20Exodus.zip"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download Game Boy open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-gba-gbautilitytools",
+      "title": "GBAUtilityTools",
+      "console": "Game Boy Advance",
+      "consoleId": "gba",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfd4\ufe0f",
+      "filename": "GBAUtilityTools.zip",
+      "romFilename": "GBAUtilityTools.zip",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20GameBoy%20Advance/GBAUtilityTools.zip",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20GameBoy%20Advance/GBAUtilityTools.zip"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download Game Boy Advance open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-genesis-240ptestsuite-md-genesis-latest",
+      "title": "240pTestSuite-MD_Genesis-latest",
+      "console": "Sega Genesis",
+      "consoleId": "genesis",
+      "engine": "retroarch",
+      "players": "1-2P",
+      "emoji": "\ud83d\ude80",
+      "filename": "240pTestSuite-MD_Genesis-latest.zip",
+      "romFilename": "240pTestSuite-MD_Genesis-latest.zip",
+      "url": "https://buildbot.libretro.com/assets/cores/Sega%20-%20Mega%20Drive%20-%20Genesis/240pTestSuite-MD_Genesis-latest.zip",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Sega%20-%20Mega%20Drive%20-%20Genesis/240pTestSuite-MD_Genesis-latest.zip"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download Sega Genesis open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-genesis-240ptestsuite-sega-mega-cd-latest",
+      "title": "240pTestSuite-Sega_Mega_CD-latest",
+      "console": "Sega Genesis",
+      "consoleId": "genesis",
+      "engine": "retroarch",
+      "players": "1-2P",
+      "emoji": "\ud83d\ude80",
+      "filename": "240pTestSuite-Sega_Mega_CD-latest.zip",
+      "romFilename": "240pTestSuite-Sega_Mega_CD-latest.zip",
+      "url": "https://buildbot.libretro.com/assets/cores/Sega%20-%20Mega%20Drive%20-%20Genesis/240pTestSuite-Sega_Mega_CD-latest.zip",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Sega%20-%20Mega%20Drive%20-%20Genesis/240pTestSuite-Sega_Mega_CD-latest.zip"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download Sega Genesis open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-genesis-30yearsofnintendont",
+      "title": "30YearsOfNintendont",
+      "console": "Sega Genesis",
+      "consoleId": "genesis",
+      "engine": "retroarch",
+      "players": "1-2P",
+      "emoji": "\ud83d\ude80",
+      "filename": "30YearsOfNintendont.zip",
+      "romFilename": "30YearsOfNintendont.zip",
+      "url": "https://buildbot.libretro.com/assets/cores/Sega%20-%20Mega%20Drive%20-%20Genesis/30YearsOfNintendont.zip",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Sega%20-%20Mega%20Drive%20-%20Genesis/30YearsOfNintendont.zip"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download Sega Genesis open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-genesis-aepd",
+      "title": "aepd",
+      "console": "Sega Genesis",
+      "consoleId": "genesis",
+      "engine": "retroarch",
+      "players": "1-2P",
+      "emoji": "\ud83d\ude80",
+      "filename": "aepd.bin",
+      "romFilename": "aepd.bin",
+      "url": "https://buildbot.libretro.com/assets/cores/Sega%20-%20Mega%20Drive%20-%20Genesis/aepd.bin",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Sega%20-%20Mega%20Drive%20-%20Genesis/aepd.bin"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download Sega Genesis open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-genesis-break-an-egg",
+      "title": "Break An Egg",
+      "console": "Sega Genesis",
+      "consoleId": "genesis",
+      "engine": "retroarch",
+      "players": "1-2P",
+      "emoji": "\ud83d\ude80",
+      "filename": "Break An Egg.md",
+      "romFilename": "Break An Egg.md",
+      "url": "https://buildbot.libretro.com/assets/cores/Sega%20-%20Mega%20Drive%20-%20Genesis/Break%20An%20Egg.md",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Sega%20-%20Mega%20Drive%20-%20Genesis/Break%20An%20Egg.md"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download Sega Genesis open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-genesis-downforce",
+      "title": "Downforce",
+      "console": "Sega Genesis",
+      "consoleId": "genesis",
+      "engine": "retroarch",
+      "players": "1-2P",
+      "emoji": "\ud83d\ude80",
+      "filename": "Downforce (USA) (Demo).zip",
+      "romFilename": "Downforce (USA) (Demo).zip",
+      "url": "https://buildbot.libretro.com/assets/cores/Sega%20-%20Mega%20Drive%20-%20Genesis/Downforce%20%28USA%29%20%28Demo%29.zip",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Sega%20-%20Mega%20Drive%20-%20Genesis/Downforce%20%28USA%29%20%28Demo%29.zip"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download Sega Genesis open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-genesis-foxland-demo",
+      "title": "FoxLand_Demo",
+      "console": "Sega Genesis",
+      "consoleId": "genesis",
+      "engine": "retroarch",
+      "players": "1-2P",
+      "emoji": "\ud83d\ude80",
+      "filename": "FoxLand_Demo.bin",
+      "romFilename": "FoxLand_Demo.bin",
+      "url": "https://buildbot.libretro.com/assets/cores/Sega%20-%20Mega%20Drive%20-%20Genesis/FoxLand_Demo.bin",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Sega%20-%20Mega%20Drive%20-%20Genesis/FoxLand_Demo.bin"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download Sega Genesis open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-genesis-glufpd",
+      "title": "glufPD",
+      "console": "Sega Genesis",
+      "consoleId": "genesis",
+      "engine": "retroarch",
+      "players": "1-2P",
+      "emoji": "\ud83d\ude80",
+      "filename": "glufPD.bin",
+      "romFilename": "glufPD.bin",
+      "url": "https://buildbot.libretro.com/assets/cores/Sega%20-%20Mega%20Drive%20-%20Genesis/glufPD.bin",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Sega%20-%20Mega%20Drive%20-%20Genesis/glufPD.bin"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download Sega Genesis open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-genesis-gravibots",
+      "title": "gravibots",
+      "console": "Sega Genesis",
+      "consoleId": "genesis",
+      "engine": "retroarch",
+      "players": "1-2P",
+      "emoji": "\ud83d\ude80",
+      "filename": "gravibots.bin",
+      "romFilename": "gravibots.bin",
+      "url": "https://buildbot.libretro.com/assets/cores/Sega%20-%20Mega%20Drive%20-%20Genesis/gravibots.bin",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Sega%20-%20Mega%20Drive%20-%20Genesis/gravibots.bin"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download Sega Genesis open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-genesis-ot12",
+      "title": "ot12",
+      "console": "Sega Genesis",
+      "consoleId": "genesis",
+      "engine": "retroarch",
+      "players": "1-2P",
+      "emoji": "\ud83d\ude80",
+      "filename": "ot12.bin",
+      "romFilename": "ot12.bin",
+      "url": "https://buildbot.libretro.com/assets/cores/Sega%20-%20Mega%20Drive%20-%20Genesis/ot12.bin",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Sega%20-%20Mega%20Drive%20-%20Genesis/ot12.bin"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download Sega Genesis open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-genesis-polygame-smd-controller-test-2-0",
+      "title": "POLYGAMe_SMD_controller_test 2.0",
+      "console": "Sega Genesis",
+      "consoleId": "genesis",
+      "engine": "retroarch",
+      "players": "1-2P",
+      "emoji": "\ud83d\ude80",
+      "filename": "POLYGAMe_SMD_controller_test 2.0.md",
+      "romFilename": "POLYGAMe_SMD_controller_test 2.0.md",
+      "url": "https://buildbot.libretro.com/assets/cores/Sega%20-%20Mega%20Drive%20-%20Genesis/POLYGAMe_SMD_controller_test%202.0.md",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Sega%20-%20Mega%20Drive%20-%20Genesis/POLYGAMe_SMD_controller_test%202.0.md"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download Sega Genesis open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-genesis-thunder-paw-demo",
+      "title": "Thunder Paw Demo",
+      "console": "Sega Genesis",
+      "consoleId": "genesis",
+      "engine": "retroarch",
+      "players": "1-2P",
+      "emoji": "\ud83d\ude80",
+      "filename": "Thunder Paw Demo.bin",
+      "romFilename": "Thunder Paw Demo.bin",
+      "url": "https://buildbot.libretro.com/assets/cores/Sega%20-%20Mega%20Drive%20-%20Genesis/Thunder%20Paw%20Demo.bin",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Sega%20-%20Mega%20Drive%20-%20Genesis/Thunder%20Paw%20Demo.bin"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download Sega Genesis open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-genesis-tourmaline",
+      "title": "tourmaline",
+      "console": "Sega Genesis",
+      "consoleId": "genesis",
+      "engine": "retroarch",
+      "players": "1-2P",
+      "emoji": "\ud83d\ude80",
+      "filename": "tourmaline.bin",
+      "romFilename": "tourmaline.bin",
+      "url": "https://buildbot.libretro.com/assets/cores/Sega%20-%20Mega%20Drive%20-%20Genesis/tourmaline.bin",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Sega%20-%20Mega%20Drive%20-%20Genesis/tourmaline.bin"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download Sega Genesis open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-n64-n64-controller-test",
+      "title": "n64_controller_test",
+      "console": "Nintendo 64",
+      "consoleId": "n64",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83d\udc26",
+      "filename": "n64_controller_test.zip",
+      "romFilename": "n64_controller_test.zip",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%2064/n64_controller_test.zip",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%2064/n64_controller_test.zip"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download Nintendo 64 open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-n64-n64probe-by-mooglyguy",
+      "title": "N64probe by MooglyGuy",
+      "console": "Nintendo 64",
+      "consoleId": "n64",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83d\udc26",
+      "filename": "N64probe (Button Test) by MooglyGuy (PD).z64",
+      "romFilename": "N64probe (Button Test) by MooglyGuy (PD).z64",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%2064/N64probe%20%28Button%20Test%29%20by%20MooglyGuy%20%28PD%29.z64",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%2064/N64probe%20%28Button%20Test%29%20by%20MooglyGuy%20%28PD%29.z64"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download Nintendo 64 open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-n64-n64probe-by-mooglyguy-pd",
+      "title": "N64probe by MooglyGuy (PD)",
+      "console": "Nintendo 64",
+      "consoleId": "n64",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83d\udc26",
+      "filename": "N64probe by MooglyGuy (PD).z64",
+      "romFilename": "N64probe by MooglyGuy (PD).z64",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%2064/N64probe%20by%20MooglyGuy%20%28PD%29.z64",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%2064/N64probe%20by%20MooglyGuy%20%28PD%29.z64"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download Nintendo 64 open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-gamecube-240ptestsuite-gamecube-latest",
+      "title": "240pTestSuite-GameCube-latest",
+      "console": "GameCube / Wii",
+      "consoleId": "gamecube",
+      "engine": "dolphin",
+      "players": "1-2P",
+      "emoji": "\ud83e\uddca",
+      "filename": "240pTestSuite-GameCube-latest.zip",
+      "romFilename": "240pTestSuite-GameCube-latest.zip",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20GameCube%20-%20Wii/240pTestSuite-GameCube-latest.zip",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20GameCube%20-%20Wii/240pTestSuite-GameCube-latest.zip"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download GameCube / Wii open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-gamecube-240ptestsuite-wii-latest",
+      "title": "240pTestSuite-Wii-latest",
+      "console": "GameCube / Wii",
+      "consoleId": "gamecube",
+      "engine": "dolphin",
+      "players": "1-2P",
+      "emoji": "\ud83e\uddca",
+      "filename": "240pTestSuite-Wii-latest.zip",
+      "romFilename": "240pTestSuite-Wii-latest.zip",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20GameCube%20-%20Wii/240pTestSuite-Wii-latest.zip",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20GameCube%20-%20Wii/240pTestSuite-Wii-latest.zip"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download GameCube / Wii open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "libretro-gamecube-vc-test-v1-2",
+      "title": "VC_Test_v1.2",
+      "console": "GameCube / Wii",
+      "consoleId": "gamecube",
+      "engine": "dolphin",
+      "players": "1-2P",
+      "emoji": "\ud83e\uddca",
+      "filename": "VC_Test_v1.2.zip",
+      "romFilename": "VC_Test_v1.2.zip",
+      "url": "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20GameCube%20-%20Wii/VC_Test_v1.2.zip",
+      "mirrors": [
+        "https://buildbot.libretro.com/assets/cores/Nintendo%20-%20GameCube%20-%20Wii/VC_Test_v1.2.zip"
+      ],
+      "sha256": "",
+      "sizeBytes": 0,
+      "license": "Open-Source / Free Homebrew (Libretro Buildbot)",
+      "description": "Direct-download GameCube / Wii open-source/homebrew ROM from Official Libretro Buildbot."
+    },
+    {
+      "id": "gbdev-144p-test-suite",
+      "title": "144P Test Suite",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "gb240p.gb",
+      "romFilename": "gb240p.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/144p-test-suite/gb240p.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/144p-test-suite/gb240p.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/144p-test-suite/gb240p.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-1844-pinball-demo-gameboy-color",
+      "title": "1844 Pinball Demo Gameboy Color",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "game.gb",
+      "romFilename": "game.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/1844-pinball-demo-gameboy-color/game.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/1844-pinball-demo-gameboy-color/game.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/1844-pinball-demo-gameboy-color/game.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 262144,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-1d-marathon",
+      "title": "1D Marathon",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "1D_Marathon.gb",
+      "romFilename": "1D_Marathon.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/1d-marathon/1D_Marathon.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/1d-marathon/1D_Marathon.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/1d-marathon/1D_Marathon.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-2048gb",
+      "title": "2048Gb",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "2048.gb",
+      "romFilename": "2048.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/2048gb/2048.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/2048gb/2048.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/2048gb/2048.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-20y",
+      "title": "20Y",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "20y.gb",
+      "romFilename": "20y.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/20y/20y.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/20y/20y.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/20y/20y.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 65536,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-2560-colors-demo",
+      "title": "2560 Colors Demo",
+      "console": "Game Boy Color",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfa8",
+      "filename": "COLORS.GBC",
+      "romFilename": "COLORS.GBC",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/2560-colors-demo/COLORS.GBC",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/2560-colors-demo/COLORS.GBC",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/2560-colors-demo/COLORS.GBC"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy Color homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-2brownboyz_restaurant-rumble-demo",
+      "title": "2Brownboyz Restaurant Rumble Demo",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "ResturantRumble_jam.gb",
+      "romFilename": "ResturantRumble_jam.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/2brownboyz_restaurant-rumble-demo/files/ResturantRumble_jam.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/2brownboyz_restaurant-rumble-demo/files/ResturantRumble_jam.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/2brownboyz_restaurant-rumble-demo/files/ResturantRumble_jam.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 262144,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-2friendly",
+      "title": "2Friendly",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "2friendly.gb",
+      "romFilename": "2friendly.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/2friendly/2friendly.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/2friendly/2friendly.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/2friendly/2friendly.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 131072,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-3d-demo",
+      "title": "3D Demo",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "3D_Demo.gb",
+      "romFilename": "3D_Demo.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/3d-demo/3D_Demo.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/3d-demo/3D_Demo.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/3d-demo/3D_Demo.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-3rd-person-horror-game",
+      "title": "3Rd Person Horror Game",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "Residential.gb",
+      "romFilename": "Residential.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/3rd-person-horror-game/Residential.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/3rd-person-horror-game/Residential.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/3rd-person-horror-game/Residential.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 524288,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-40wide-routine-demo",
+      "title": "40Wide Routine Demo",
+      "console": "Game Boy Color",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfa8",
+      "filename": "40x18 Wide Demo V1.1 (PD) [C].gbc",
+      "romFilename": "40x18 Wide Demo V1.1 (PD) [C].gbc",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/40wide-routine-demo/40x18%20Wide%20Demo%20V1.1%20%28PD%29%20%5BC%5D.gbc",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/40wide-routine-demo/40x18%20Wide%20Demo%20V1.1%20%28PD%29%20%5BC%5D.gbc",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/40wide-routine-demo/40x18%20Wide%20Demo%20V1.1%20%28PD%29%20%5BC%5D.gbc"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy Color homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-5-mazes-master-levels",
+      "title": "5 Mazes Master Levels",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "5 mazes Master levels.gb",
+      "romFilename": "5 mazes Master levels.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/5-mazes-master-levels/5%20mazes%20Master%20levels.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/5-mazes-master-levels/5%20mazes%20Master%20levels.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/5-mazes-master-levels/5%20mazes%20Master%20levels.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 524288,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-5-mazes",
+      "title": "5 Mazes",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "5 mazes.gb",
+      "romFilename": "5 mazes.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/5-mazes/5%20mazes.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/5-mazes/5%20mazes.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/5-mazes/5%20mazes.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 262144,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-5-more-mazes",
+      "title": "5 More Mazes",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "5 more mazes.gb",
+      "romFilename": "5 more mazes.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/5-more-mazes/5%20more%20mazes.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/5-more-mazes/5%20more%20mazes.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/5-more-mazes/5%20more%20mazes.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 262144,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-64boy-opcode-scroll",
+      "title": "64Boy Opcode Scroll",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "64boy-opcode-scroll.gb",
+      "romFilename": "64boy-opcode-scroll.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/64boy-opcode-scroll/64boy-opcode-scroll.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/64boy-opcode-scroll/64boy-opcode-scroll.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/64boy-opcode-scroll/64boy-opcode-scroll.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-720-sprites",
+      "title": "720 Sprites",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "720spr.gb",
+      "romFilename": "720spr.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/720-sprites/720spr.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/720-sprites/720spr.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/720-sprites/720spr.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-8-bitty-games-collection",
+      "title": "8 Bitty Games Collection",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "8-bitty-games-collection.gb",
+      "romFilename": "8-bitty-games-collection.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/8-bitty-games-collection/8-bitty-games-collection.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/8-bitty-games-collection/8-bitty-games-collection.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/8-bitty-games-collection/8-bitty-games-collection.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 524288,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-89",
+      "title": "89",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "GBOS(W89).gb",
+      "romFilename": "GBOS(W89).gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/89/GBOS%28W89%29.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/89/GBOS%28W89%29.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/89/GBOS%28W89%29.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 262144,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-a-bride",
+      "title": "A Bride",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "game.gb",
+      "romFilename": "game.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/a-bride/game.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/a-bride/game.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/a-bride/game.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 262144,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-a-clockmakers-tale",
+      "title": "A Clockmakers Tale",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "A_Clockmakers_Tale.gb",
+      "romFilename": "A_Clockmakers_Tale.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/a-clockmakers-tale/A_Clockmakers_Tale.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/a-clockmakers-tale/A_Clockmakers_Tale.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/a-clockmakers-tale/A_Clockmakers_Tale.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 1048576,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-a-friend-in-need",
+      "title": "A Friend In Need",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "AFriendinNeed_rom_v1.1.gb",
+      "romFilename": "AFriendinNeed_rom_v1.1.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/a-friend-in-need/AFriendinNeed_rom_v1.1.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/a-friend-in-need/AFriendinNeed_rom_v1.1.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/a-friend-in-need/AFriendinNeed_rom_v1.1.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 524288,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-a-grave-encounter",
+      "title": "A Grave Encounter",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "AGraveEncounter1.21.gb",
+      "romFilename": "AGraveEncounter1.21.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/a-grave-encounter/AGraveEncounter1.21.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/a-grave-encounter/AGraveEncounter1.21.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/a-grave-encounter/AGraveEncounter1.21.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 262144,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-a-p-a",
+      "title": "A P A",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "APA.GB",
+      "romFilename": "APA.GB",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/a-p-a/APA.GB",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/a-p-a/APA.GB",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/a-p-a/APA.GB"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-a-short-day",
+      "title": "A Short Day",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "game.gb",
+      "romFilename": "game.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/a-short-day/game.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/a-short-day/game.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/a-short-day/game.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 262144,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-a-slime-travel",
+      "title": "A Slime Travel",
+      "console": "Game Boy Color",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfa8",
+      "filename": "aslimetravel.gbc",
+      "romFilename": "aslimetravel.gbc",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/a-slime-travel/aslimetravel.gbc",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/a-slime-travel/aslimetravel.gbc",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/a-slime-travel/aslimetravel.gbc"
+      ],
+      "sha256": "",
+      "sizeBytes": 262144,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy Color homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-a-statement-on-the-platform-wars",
+      "title": "A Statement On The Platform Wars",
+      "console": "Game Boy Color",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfa8",
+      "filename": "a-statement-on-the-platform-wars.gbc",
+      "romFilename": "a-statement-on-the-platform-wars.gbc",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/a-statement-on-the-platform-wars/a-statement-on-the-platform-wars.gbc",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/a-statement-on-the-platform-wars/a-statement-on-the-platform-wars.gbc",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/a-statement-on-the-platform-wars/a-statement-on-the-platform-wars.gbc"
+      ],
+      "sha256": "",
+      "sizeBytes": 17877510,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy Color homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-a-walk-in-snow",
+      "title": "A Walk In Snow",
+      "console": "Game Boy Color",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfa8",
+      "filename": "A_WALK_IN_SNOW.gbc",
+      "romFilename": "A_WALK_IN_SNOW.gbc",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/a-walk-in-snow/A_WALK_IN_SNOW.gbc",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/a-walk-in-snow/A_WALK_IN_SNOW.gbc",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/a-walk-in-snow/A_WALK_IN_SNOW.gbc"
+      ],
+      "sha256": "",
+      "sizeBytes": 262144,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy Color homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-a-walk-in-the-woods",
+      "title": "A Walk In The Woods",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "game.gb",
+      "romFilename": "game.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/a-walk-in-the-woods/game.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/a-walk-in-the-woods/game.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/a-walk-in-the-woods/game.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 524288,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-acattag",
+      "title": "Acattag",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "ACATTAG.gb",
+      "romFilename": "ACATTAG.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/acattag/ACATTAG.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/acattag/ACATTAG.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/acattag/ACATTAG.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 131072,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-acgb",
+      "title": "Acgb",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "ACGB_A04.gb",
+      "romFilename": "ACGB_A04.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/acgb/ACGB_A04.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/acgb/ACGB_A04.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/acgb/ACGB_A04.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 524288,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-adjustris",
+      "title": "Adjustris",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "adjustris.gb",
+      "romFilename": "adjustris.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/adjustris/adjustris.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/adjustris/adjustris.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/adjustris/adjustris.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-adulting",
+      "title": "Adulting",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "Adulting.gb",
+      "romFilename": "Adulting.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/adulting/Adulting.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/adulting/Adulting.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/adulting/Adulting.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 524288,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-aevilia",
+      "title": "Aevilia",
+      "console": "Game Boy Color",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfa8",
+      "filename": "aevilia.gbc",
+      "romFilename": "aevilia.gbc",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/aevilia/aevilia.gbc",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/aevilia/aevilia.gbc",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/aevilia/aevilia.gbc"
+      ],
+      "sha256": "",
+      "sizeBytes": 131072,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy Color homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-airaki",
+      "title": "Airaki",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "airaki.gb",
+      "romFilename": "airaki.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/airaki/airaki.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/airaki/airaki.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/airaki/airaki.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-aironium_gb-biringan",
+      "title": "Aironium Gb Biringan",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "LBS0.3.5.gb",
+      "romFilename": "LBS0.3.5.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/aironium_gb-biringan/files/LBS0.3.5.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/aironium_gb-biringan/files/LBS0.3.5.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/aironium_gb-biringan/files/LBS0.3.5.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 262144,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-airplanz",
+      "title": "Airplanz",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "AIRPLANZ.gb",
+      "romFilename": "AIRPLANZ.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/airplanz/AIRPLANZ.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/airplanz/AIRPLANZ.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/airplanz/AIRPLANZ.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-akaru-hime-the-red-princess",
+      "title": "Akaru Hime The Red Princess",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "akaru-hime-the-red-princess.gb",
+      "romFilename": "akaru-hime-the-red-princess.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/akaru-hime-the-red-princess/akaru-hime-the-red-princess.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/akaru-hime-the-red-princess/akaru-hime-the-red-princess.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/akaru-hime-the-red-princess/akaru-hime-the-red-princess.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 65536,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-akino-hitoshi-demo",
+      "title": "Akino Hitoshi Demo",
+      "console": "Game Boy Color",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfa8",
+      "filename": "Akino Hitoshi Demo (PD) [C].gbc",
+      "romFilename": "Akino Hitoshi Demo (PD) [C].gbc",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/akino-hitoshi-demo/Akino%20Hitoshi%20Demo%20%28PD%29%20%5BC%5D.gbc",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/akino-hitoshi-demo/Akino%20Hitoshi%20Demo%20%28PD%29%20%5BC%5D.gbc",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/akino-hitoshi-demo/Akino%20Hitoshi%20Demo%20%28PD%29%20%5BC%5D.gbc"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy Color homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-alien-invasion",
+      "title": "Alien Invasion",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "Alien-Invasion.gb",
+      "romFilename": "Alien-Invasion.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/alien-invasion/Alien-Invasion.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/alien-invasion/Alien-Invasion.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/alien-invasion/Alien-Invasion.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-alien-planet",
+      "title": "Alien Planet",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "aplanet.gb",
+      "romFilename": "aplanet.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/alien-planet/aplanet.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/alien-planet/aplanet.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/alien-planet/aplanet.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 65536,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-all-humans-must-die",
+      "title": "All Humans Must Die",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "AHMD_V1.0.gb",
+      "romFilename": "AHMD_V1.0.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/all-humans-must-die/AHMD_V1.0.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/all-humans-must-die/AHMD_V1.0.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/all-humans-must-die/AHMD_V1.0.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 262144,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-alliemackie__purls-of-magic",
+      "title": "Alliemackie  Purls Of Magic",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "PurlsofMagic-v.09.gb",
+      "romFilename": "PurlsofMagic-v.09.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/alliemackie__purls-of-magic/PurlsofMagic-v.09.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/alliemackie__purls-of-magic/PurlsofMagic-v.09.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/alliemackie__purls-of-magic/PurlsofMagic-v.09.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 524288,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-alt-party-09",
+      "title": "Alt Party 09",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "jml-a09.gb",
+      "romFilename": "jml-a09.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/alt-party-09/jml-a09.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/alt-party-09/jml-a09.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/alt-party-09/jml-a09.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 131072,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-alt-too",
+      "title": "Alt Too",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "alttoo.gb",
+      "romFilename": "alttoo.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/alt-too/alttoo.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/alt-too/alttoo.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/alt-too/alttoo.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-amenizer",
+      "title": "Amenizer",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "amenizer.gb",
+      "romFilename": "amenizer.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/amenizer/amenizer.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/amenizer/amenizer.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/amenizer/amenizer.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-amingos-wild-journey",
+      "title": "Amingos Wild Journey",
+      "console": "Game Boy Color",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfa8",
+      "filename": "AmingosWildJourney.gbc",
+      "romFilename": "AmingosWildJourney.gbc",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/amingos-wild-journey/AmingosWildJourney.gbc",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/amingos-wild-journey/AmingosWildJourney.gbc",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/amingos-wild-journey/AmingosWildJourney.gbc"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy Color homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-anakitten_mario-kart-gb",
+      "title": "Anakitten Mario Kart Gb",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "Mario Kart GB Version 1.01.gb",
+      "romFilename": "Mario Kart GB Version 1.01.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/anakitten_mario-kart-gb/files/Mario%20Kart%20GB%20Version%201.01.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/anakitten_mario-kart-gb/files/Mario%20Kart%20GB%20Version%201.01.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/anakitten_mario-kart-gb/files/Mario%20Kart%20GB%20Version%201.01.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 524288,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-ankoku-housou-gb",
+      "title": "Ankoku Housou Gb",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "ankoku-housou.gb",
+      "romFilename": "ankoku-housou.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/ankoku-housou-gb/ankoku-housou.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/ankoku-housou-gb/ankoku-housou.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/ankoku-housou-gb/ankoku-housou.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-ant-hill",
+      "title": "Ant Hill",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "AntHill.gb",
+      "romFilename": "AntHill.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/ant-hill/AntHill.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/ant-hill/AntHill.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/ant-hill/AntHill.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-ant-soldiers",
+      "title": "Ant Soldiers",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "ant-soldiers.gb",
+      "romFilename": "ant-soldiers.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/ant-soldiers/ant-soldiers.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/ant-soldiers/ant-soldiers.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/ant-soldiers/ant-soldiers.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 131072,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-antiisda-warrior-v1-0",
+      "title": "Antiisda Warrior V1 0",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "AntiISDAWarrior.gb",
+      "romFilename": "AntiISDAWarrior.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/antiisda-warrior-v1-0/AntiISDAWarrior.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/antiisda-warrior-v1-0/AntiISDAWarrior.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/antiisda-warrior-v1-0/AntiISDAWarrior.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-apa-demo",
+      "title": "Apa Demo",
+      "console": "Game Boy Color",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfa8",
+      "filename": "APA Demo (PD) [C].gbc",
+      "romFilename": "APA Demo (PD) [C].gbc",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/apa-demo/APA%20Demo%20%28PD%29%20%5BC%5D.gbc",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/apa-demo/APA%20Demo%20%28PD%29%20%5BC%5D.gbc",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/apa-demo/APA%20Demo%20%28PD%29%20%5BC%5D.gbc"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy Color homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-ape",
+      "title": "Ape",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "APE_v1_02.gb",
+      "romFilename": "APE_v1_02.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/ape/APE_v1_02.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/ape/APE_v1_02.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/ape/APE_v1_02.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 262144,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-apocalypse-now",
+      "title": "Apocalypse Now",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "APOCNOW.GB",
+      "romFilename": "APOCNOW.GB",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/apocalypse-now/APOCNOW.GB",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/apocalypse-now/APOCNOW.GB",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/apocalypse-now/APOCNOW.GB"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-apocalypse",
+      "title": "Apocalypse",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "Apocalypse.gb",
+      "romFilename": "Apocalypse.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/apocalypse/Apocalypse.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/apocalypse/Apocalypse.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/apocalypse/Apocalypse.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 131072,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-apple-demo",
+      "title": "Apple Demo",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "Apple Demo (PD).gb",
+      "romFilename": "Apple Demo (PD).gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/apple-demo/Apple%20Demo%20%28PD%29.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/apple-demo/Apple%20Demo%20%28PD%29.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/apple-demo/Apple%20Demo%20%28PD%29.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-aqueous",
+      "title": "Aqueous",
+      "console": "Game Boy Color",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfa8",
+      "filename": "Aqueous.gbc",
+      "romFilename": "Aqueous.gbc",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/aqueous/Aqueous.gbc",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/aqueous/Aqueous.gbc",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/aqueous/Aqueous.gbc"
+      ],
+      "sha256": "",
+      "sizeBytes": 524288,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy Color homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-are-you-real",
+      "title": "Are You Real",
+      "console": "Game Boy Color",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfa8",
+      "filename": "dcs-t_01.gbc",
+      "romFilename": "dcs-t_01.gbc",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/are-you-real/dcs-t_01.gbc",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/are-you-real/dcs-t_01.gbc",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/are-you-real/dcs-t_01.gbc"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy Color homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-aris-delivery-palooza",
+      "title": "Aris Delivery Palooza",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "Ari_s_delivery_Palooza.gb",
+      "romFilename": "Ari_s_delivery_Palooza.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/aris-delivery-palooza/Ari_s_delivery_Palooza.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/aris-delivery-palooza/Ari_s_delivery_Palooza.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/aris-delivery-palooza/Ari_s_delivery_Palooza.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 524288,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-armageddon",
+      "title": "Armageddon",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "Armageddon.gb",
+      "romFilename": "Armageddon.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/armageddon/Armageddon.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/armageddon/Armageddon.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/armageddon/Armageddon.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 2097152,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-around-town",
+      "title": "Around Town",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "AroundTown.gb",
+      "romFilename": "AroundTown.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/around-town/AroundTown.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/around-town/AroundTown.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/around-town/AroundTown.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 262144,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-arresting-wrestling",
+      "title": "Arresting Wrestling",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "game.gb",
+      "romFilename": "game.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/arresting-wrestling/game.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/arresting-wrestling/game.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/arresting-wrestling/game.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 524288,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-arvex_x-frame",
+      "title": "Arvex X Frame",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "xframe-128KB-2025-08-31a_jam.gb",
+      "romFilename": "xframe-128KB-2025-08-31a_jam.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/arvex_x-frame/files/xframe-128KB-2025-08-31a_jam.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/arvex_x-frame/files/xframe-128KB-2025-08-31a_jam.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/arvex_x-frame/files/xframe-128KB-2025-08-31a_jam.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 131072,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-ascii-wars-v1-0",
+      "title": "Ascii Wars V1 0",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "AsciiWars.gb",
+      "romFilename": "AsciiWars.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/ascii-wars-v1-0/AsciiWars.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/ascii-wars-v1-0/AsciiWars.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/ascii-wars-v1-0/AsciiWars.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-asteroids-treasure-hunt",
+      "title": "Asteroids Treasure Hunt",
+      "console": "Game Boy Color",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfa8",
+      "filename": "AsteroidsTreasureHunt.gbc",
+      "romFilename": "AsteroidsTreasureHunt.gbc",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/asteroids-treasure-hunt/AsteroidsTreasureHunt.gbc",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/asteroids-treasure-hunt/AsteroidsTreasureHunt.gbc",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/asteroids-treasure-hunt/AsteroidsTreasureHunt.gbc"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy Color homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-atchafalaya-arcade",
+      "title": "Atchafalaya Arcade",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "atchafalaya.gb",
+      "romFilename": "atchafalaya.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/atchafalaya-arcade/atchafalaya.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/atchafalaya-arcade/atchafalaya.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/atchafalaya-arcade/atchafalaya.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-atop-the-witchs-tower-gb",
+      "title": "Atop The Witchs Tower Gb",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "atwt_v1.1.gb",
+      "romFilename": "atwt_v1.1.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/atop-the-witchs-tower-gb/atwt_v1.1.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/atop-the-witchs-tower-gb/atwt_v1.1.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/atop-the-witchs-tower-gb/atwt_v1.1.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 131072,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-avivbeeri_scoundrel-gb",
+      "title": "Avivbeeri Scoundrel Gb",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "SCOUNDREL_jam.gb",
+      "romFilename": "SCOUNDREL_jam.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/avivbeeri_scoundrel-gb/files/SCOUNDREL_jam.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/avivbeeri_scoundrel-gb/files/SCOUNDREL_jam.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/avivbeeri_scoundrel-gb/files/SCOUNDREL_jam.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-back-to-color",
+      "title": "Back To Color",
+      "console": "Game Boy Color",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfa8",
+      "filename": "demo.gbc",
+      "romFilename": "demo.gbc",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/back-to-color/demo.gbc",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/back-to-color/demo.gbc",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/back-to-color/demo.gbc"
+      ],
+      "sha256": "",
+      "sizeBytes": 131072,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy Color homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-back-to-earth",
+      "title": "Back To Earth",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "bte.gb",
+      "romFilename": "bte.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/back-to-earth/bte.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/back-to-earth/bte.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/back-to-earth/bte.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 262144,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-back-to-space",
+      "title": "Back To Space",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "backtospace.gb",
+      "romFilename": "backtospace.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/back-to-space/backtospace.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/back-to-space/backtospace.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/back-to-space/backtospace.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 262144,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-bad-apple",
+      "title": "Bad Apple",
+      "console": "Game Boy Color",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfa8",
+      "filename": "BADAPPLE.GBC",
+      "romFilename": "BADAPPLE.GBC",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/bad-apple/BADAPPLE.GBC",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/bad-apple/BADAPPLE.GBC",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/bad-apple/BADAPPLE.GBC"
+      ],
+      "sha256": "",
+      "sizeBytes": 8388608,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy Color homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-badliz-the-great-strategy-roblox-theme-2006",
+      "title": "Badliz The Great Strategy Roblox Theme 2006",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "The_Great_Strategy_(2005).gb",
+      "romFilename": "The_Great_Strategy_(2005).gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/badliz-the-great-strategy-roblox-theme-2006/The_Great_Strategy_%282005%29.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/badliz-the-great-strategy-roblox-theme-2006/The_Great_Strategy_%282005%29.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/badliz-the-great-strategy-roblox-theme-2006/The_Great_Strategy_%282005%29.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 8388608,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-ball",
+      "title": "Ball",
+      "console": "Game Boy Color",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfa8",
+      "filename": "BALL.GBC",
+      "romFilename": "BALL.GBC",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/ball/BALL.GBC",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/ball/BALL.GBC",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/ball/BALL.GBC"
+      ],
+      "sha256": "",
+      "sizeBytes": 262144,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy Color homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-ballgamedx-demo",
+      "title": "Ballgamedx Demo",
+      "console": "Game Boy Color",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfa8",
+      "filename": "BallgameDXDemo.gbc",
+      "romFilename": "BallgameDXDemo.gbc",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/ballgamedx-demo/BallgameDXDemo.gbc",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/ballgamedx-demo/BallgameDXDemo.gbc",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/ballgamedx-demo/BallgameDXDemo.gbc"
+      ],
+      "sha256": "",
+      "sizeBytes": 131072,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy Color homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-balloon-man-v1-0",
+      "title": "Balloon Man V1 0",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "BalloonMan.gb",
+      "romFilename": "BalloonMan.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/balloon-man-v1-0/BalloonMan.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/balloon-man-v1-0/BalloonMan.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/balloon-man-v1-0/BalloonMan.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-bannerprinter",
+      "title": "Bannerprinter",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "bannerprint.gb",
+      "romFilename": "bannerprint.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/bannerprinter/bannerprint.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/bannerprinter/bannerprint.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/bannerprinter/bannerprint.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-bard-0__nunya",
+      "title": "Bard 0  Nunya",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "NUNYA.gb",
+      "romFilename": "NUNYA.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/bard-0__nunya/NUNYA.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/bard-0__nunya/NUNYA.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/bard-0__nunya/NUNYA.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 524288,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-bbb-studio_sokopenguin-gb",
+      "title": "Bbb Studio Sokopenguin Gb",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "Soko Penguin GB_jam.gb",
+      "romFilename": "Soko Penguin GB_jam.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/bbb-studio_sokopenguin-gb/files/Soko%20Penguin%20GB_jam.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/bbb-studio_sokopenguin-gb/files/Soko%20Penguin%20GB_jam.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/bbb-studio_sokopenguin-gb/files/Soko%20Penguin%20GB_jam.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 524288,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-beamycat_void-stranger-gb",
+      "title": "Beamycat Void Stranger Gb",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "void_stranger_jam.gb",
+      "romFilename": "void_stranger_jam.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/beamycat_void-stranger-gb/files/void_stranger_jam.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/beamycat_void-stranger-gb/files/void_stranger_jam.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/beamycat_void-stranger-gb/files/void_stranger_jam.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 32768,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-beatscribe__gb-compo-23-music-cart-tune-in",
+      "title": "Beatscribe  Gb Compo 23 Music Cart Tune In",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "beatscribe_jam.gb",
+      "romFilename": "beatscribe_jam.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/beatscribe__gb-compo-23-music-cart-tune-in/beatscribe_jam.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/beatscribe__gb-compo-23-music-cart-tune-in/beatscribe_jam.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/beatscribe__gb-compo-23-music-cart-tune-in/beatscribe_jam.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 262144,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-beatscribe_gbbbs95",
+      "title": "Beatscribe Gbbbs95",
+      "console": "Game Boy",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfae",
+      "filename": "GbBBS95_1.4.4_ESPANOL.gb",
+      "romFilename": "GbBBS95_1.4.4_ESPANOL.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/beatscribe_gbbbs95/files/GbBBS95_1.4.4_ESPANOL.gb",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/beatscribe_gbbbs95/files/GbBBS95_1.4.4_ESPANOL.gb",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/beatscribe_gbbbs95/files/GbBBS95_1.4.4_ESPANOL.gb"
+      ],
+      "sha256": "",
+      "sizeBytes": 2097152,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-beauty-girls-1",
+      "title": "Beauty Girls 1",
+      "console": "Game Boy Color",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfa8",
+      "filename": "BG-Vol01.gbc",
+      "romFilename": "BG-Vol01.gbc",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/beauty-girls-1/BG-Vol01.gbc",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/beauty-girls-1/BG-Vol01.gbc",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/beauty-girls-1/BG-Vol01.gbc"
+      ],
+      "sha256": "",
+      "sizeBytes": 524288,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy Color homebrew ROM indexed from GBDev Database."
+    },
+    {
+      "id": "gbdev-beauty-girls-volume-1",
+      "title": "Beauty Girls Volume 1",
+      "console": "Game Boy Color",
+      "consoleId": "gb",
+      "engine": "retroarch",
+      "players": "1P",
+      "emoji": "\ud83c\udfa8",
+      "filename": "beauty-girls-volume-1.gbc",
+      "romFilename": "beauty-girls-volume-1.gbc",
+      "url": "https://raw.githubusercontent.com/gbdev/database/master/entries/beauty-girls-volume-1/beauty-girls-volume-1.gbc",
+      "mirrors": [
+        "https://raw.githubusercontent.com/gbdev/database/master/entries/beauty-girls-volume-1/beauty-girls-volume-1.gbc",
+        "https://cdn.jsdelivr.net/gh/gbdev/database@master/entries/beauty-girls-volume-1/beauty-girls-volume-1.gbc"
+      ],
+      "sha256": "",
+      "sizeBytes": 524288,
+      "license": "Open-Source / Free Homebrew (GBDev Database)",
+      "description": "Playable open-source Game Boy Color homebrew ROM indexed from GBDev Database."
     }
   ]
 }

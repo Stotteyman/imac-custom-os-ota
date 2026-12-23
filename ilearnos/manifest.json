@@ -1,25 +1,25 @@
 {
   "schema_version": "2.0",
-  "os_release": "2026.12.23-v3.6.0",
+  "os_release": "2026.12.23-v3.7.0",
   "channel": "stable",
-  "released_at": "2026-12-23T01:30:00-05:00",
-  "notes": "v3.6.0 Parent-Only Emulators & Connected ROM Directory + Deep GPU/DRI, Emulator, Canvas2D & Gather The Crown v1.3.0 Performance Overhaul (Dea Vinci Co. — Founder: Deanza McCullouch).",
+  "released_at": "2026-12-23T03:00:00-05:00",
+  "notes": "v3.7.0 Single-Foreground X11 Exclusivity, 151-Game Multi-Mirror ROM Catalog + 16 Playable Homebrew ROMs (roms-catalog-v2), Console BIOS & Formatted Memory Cards, Standalone Console Boot, 4 2-Player Split-Screen Games, Minimal-Process OS Tuning, 1P/2P Bluetooth Auto-Reconnect, Installable Wi-Fi Parent Management PWA & 100/100 Diagnostics Score (Dea Vinci Co. — Founder: Deanza McCullouch).",
   "components": {
     "ilearn_app": {
-      "version": "3.6.0",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.6.0/ilearn-dist-3.6.0.tar.gz",
-      "sha256": "48acf9b66f2957a9672840b70e16cd5d4d3935f0c170c6d67a27db0b9f83c671",
+      "version": "3.7.0",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.7.0/ilearn-dist-3.7.0.tar.gz",
+      "sha256": "33c35d322728153d4cf569c32507145189e8390f8ad30eb88c2f9c759d18f2db",
       "health_check_url": "http://127.0.0.1:5000/"
     },
     "console_configs": {
-      "version": "3.6.0",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.6.0/ilearn-configs-3.6.0.tar.gz",
-      "sha256": "d269b078464cafcc75c0aa04a2b9609858370f2694d2a6ed59067110fe8af340"
+      "version": "3.7.0",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.7.0/ilearn-configs-3.7.0.tar.gz",
+      "sha256": "a77fcfcde201df307c56e21f30ba16a6ffebeb38c4f77a7792f77a1eb5d6639f"
     },
     "ai_hub": {
-      "version": "3.6.0",
-      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.6.0/imac-ai-hub-core-v3.6.0.tar.gz",
-      "sha256": "63f78c62ac5971bcf34b64e7aa63d6ad9d24b54a1f13e6a80eaa4a5363176bc3"
+      "version": "3.7.0",
+      "url": "https://github.com/Stotteyman/imac-custom-os-ota/releases/download/v3.7.0/imac-ai-hub-core-v3.7.0.tar.gz",
+      "sha256": "4bc347c72ddea61266bc46a98203a0f4bdad904c2048efe10921fdd6053aeabc"
     },
     "os_packages": {
       "apply_security_updates": false

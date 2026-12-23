@@ -1,0 +1,6 @@
+38ffdbc7cf364507b6210445b8dee032e297c14d52613855ca11f127e922a84a  gtc-patch
+a77fcfcde201df307c56e21f30ba16a6ffebeb38c4f77a7792f77a1eb5d6639f  ilearn-configs-3.7.0.tar.gz
+33c35d322728153d4cf569c32507145189e8390f8ad30eb88c2f9c759d18f2db  ilearn-dist-3.7.0.tar.gz
+d06a103708189f18bf2e0ac9e5aadc989a5ac75850ccb5af4cfe73c1439d6b21  ilearn-update
+4bc347c72ddea61266bc46a98203a0f4bdad904c2048efe10921fdd6053aeabc  imac-ai-hub-core-v3.7.0.tar.gz
+e6dc00d0c0da260bffba9b933df8c2ec354ec96eff8ed34f0a64c63d8c36c2c4  imac-update
